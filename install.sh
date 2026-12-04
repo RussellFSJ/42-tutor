@@ -1,21 +1,30 @@
 #!/bin/sh
 set -eu
 
+runtime=codex
+if [ "${1:-}" = '--claude' ]; then
+    runtime=claude
+    shift
+fi
 if [ "$#" -ne 1 ] || [ ! -d "$1" ]; then
-    printf 'Usage: %s PROJECT_DIRECTORY\n' "$0" >&2
+    printf 'Usage: %s [--claude] PROJECT_DIRECTORY\n' "$0" >&2
     exit 2
 fi
 
 source_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
 project_dir=$(CDPATH='' cd -- "$1" && pwd -P)
-skill_dir=$project_dir/.agents/skills
+skill_parent=$project_dir/.agents
+if [ "$runtime" = claude ]; then
+    skill_parent=$project_dir/.claude
+fi
+skill_dir=$skill_parent/skills
 
 conflict() {
     printf 'Installation conflict at %s. Review and merge it before retrying.\n' "$1" >&2
     exit 1
 }
 
-for path in "$project_dir/.agents" "$skill_dir"; do
+for path in "$skill_parent" "$skill_dir"; do
     if [ -L "$path" ] || { [ -e "$path" ] && [ ! -d "$path" ]; }; then
         conflict "$path"
     fi
@@ -27,6 +36,13 @@ if [ -e "$project_dir/AGENTS.override.md" ] || [ -L "$project_dir/AGENTS.overrid
 fi
 if [ -L "$policy" ] || { [ -e "$policy" ] && [ ! -f "$policy" ]; }; then
     conflict "$policy"
+fi
+
+claude_policy=$project_dir/CLAUDE.md
+if [ "$runtime" = claude ]; then
+    if [ -L "$claude_policy" ] || { [ -e "$claude_policy" ] && [ ! -f "$claude_policy" ]; }; then
+        conflict "$claude_policy"
+    fi
 fi
 
 for source in "$source_dir"/.agents/skills/42-*; do
@@ -47,6 +63,13 @@ if [ ! -f "$policy" ]; then
     (set -C; cat "$source_dir/templates/AGENTS.md" > "$policy")
 elif ! cmp -s "$source_dir/templates/AGENTS.md" "$policy"; then
     printf 'Existing policy preserved at %s. Merge the student template before tutoring.\n' "$policy"
+fi
+if [ "$runtime" = claude ]; then
+    if [ ! -f "$claude_policy" ]; then
+        (set -C; printf '@AGENTS.md\n' > "$claude_policy")
+    elif ! grep -Fxq '@AGENTS.md' "$claude_policy"; then
+        printf 'Existing policy preserved at %s. Add @AGENTS.md on its own line before tutoring.\n' "$claude_policy"
+    fi
 fi
 for source in "$source_dir"/.agents/skills/42-*; do
     target=$skill_dir/${source##*/}
