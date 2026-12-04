@@ -24,6 +24,18 @@ conflict() {
     exit 1
 }
 
+# Validate the checkout before creating anything in the learner's project.
+if [ ! -f "$source_dir/templates/AGENTS.md" ]; then
+    printf 'Missing student policy: %s/templates/AGENTS.md\n' "$source_dir" >&2
+    exit 1
+fi
+for source in "$source_dir"/.agents/skills/42-*; do
+    if [ ! -f "$source/SKILL.md" ]; then
+        printf 'Missing tutor skill: %s/SKILL.md. Use a complete 42-tutor checkout.\n' "$source" >&2
+        exit 1
+    fi
+done
+
 for path in "$skill_parent" "$skill_dir"; do
     if [ -L "$path" ] || { [ -e "$path" ] && [ ! -d "$path" ]; }; then
         conflict "$path"
