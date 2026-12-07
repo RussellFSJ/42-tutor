@@ -34,12 +34,12 @@ Run these commands from `workspace/42-tutor`. The examples use `libft`. Replace 
 
 ```sh
 # Local agents using project-installed skills
-sh install.sh ../libft                          # Codex
-sh install.sh --claude ../libft                 # Claude Code
+./install.sh ../libft                          # Codex
+./install.sh --claude ../libft                 # Claude Code
 
 # 42-devbox agents using skills linked at startup
-sh install.sh --policy-only ../libft            # 42-codex
-sh install.sh --claude --policy-only ../libft   # 42-claude
+./install.sh --policy-only ../libft            # 42-codex
+./install.sh --claude --policy-only ../libft   # 42-claude
 ```
 
 All four modes install the shared student policy and learning resources when missing.
