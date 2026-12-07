@@ -109,7 +109,26 @@ claude
 
 Use the policy-only command above to install the shared files into the host project. Both agent containers bind-mount `WORKSPACE_DIR` at `/workspace` and link skills from the live Tutor checkout at startup. Keep the checkout inside the mounted workspace. `TUTOR_DIR` defaults to `42-tutor` and is relative to `WORKSPACE_DIR`. The default skills source inside the container is `/workspace/42-tutor/.agents/skills`.
 
-Inside the container, launch your tool from the installed project:
+From `workspace/42-tutor`, move into the `42-devbox` checkout and launch your tool in the mounted project:
+
+```sh
+cd ../42-devbox
+mkdir -p -m 700 .devbox-data
+
+# Codex
+docker compose run --rm --build --workdir /workspace/libft 42-codex codex
+
+# Claude Code
+docker compose run --rm --build --workdir /workspace/libft 42-claude claude
+```
+
+For a standalone build, run this from the `42-devbox` checkout:
+
+```sh
+docker compose run --rm --build -T --workdir /workspace/libft 42-dev make
+```
+
+If you are already inside an agent container, launch your tool from the installed project:
 
 ```sh
 cd /workspace/libft
