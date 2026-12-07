@@ -26,19 +26,24 @@ workspace/
 
 ## Install in a project
 
-From `workspace/42-tutor`, run the installer for the project you want to use:
+Run these commands from `workspace/42-tutor`. The examples use `libft`. Replace `../libft` with a relative or absolute path to your 42 project. For `42-devbox`, also update `/workspace/libft` in the launch commands to match the project path inside the container.
 
 ```sh
-# Codex
-sh install.sh ../libft
+# Local agents using project-installed skills
+sh install.sh ../libft                          # Codex
+sh install.sh --claude ../libft                 # Claude Code
 
-# Claude Code
-sh install.sh --claude ../libft
+# 42-devbox agents using skills linked at startup
+sh install.sh --policy-only ../libft            # 42-codex
+sh install.sh --claude --policy-only ../libft   # 42-claude
 ```
 
-You can also pass an absolute project path. Run both commands if you use both tools in the same project.
+All four modes install the shared student policy and learning resources when missing.
 
-After a fresh Codex installation, the `libft` project contains:
+- `.tutor/learning-journey.md` helps the tutor orient you to a project or plan milestones with you. It maps seven flexible learning stages to relevant skills and examples of what you can explain, demonstrate, or verify. You can enter or revisit any stage as needed.
+- `.tutor/progress.md` is your learning record. The tutor reads it at the start of a session to pick up your current focus and next action. It records requirements, milestones, demonstrated understanding, and evidence from debugging, testing, or review. The tutor updates it at your request or with your agreement and preserves your notes and reflections.
+
+After a fresh full Codex installation, the `libft` project contains:
 
 ```text
 libft/
@@ -52,18 +57,24 @@ libft/
 │       ├── 42-socratic-tutor/SKILL.md
 │       ├── 42-subject-analyzer/SKILL.md
 │       └── 42-test-design/SKILL.md
-├── AGENTS.md          # Copied from 42-tutor/templates/AGENTS.md
+├── .tutor/
+│   ├── learning-journey.md
+│   └── progress.md
+├── AGENTS.md          # Shared student policy
 ├── Makefile
 ├── libft.h
 └── ft_strlen.c
 ```
 
-Claude Code mode puts the same eight skill folders in `.claude/skills/` and adds a project `CLAUDE.md` that imports the shared `AGENTS.md`:
+A full Claude Code installation puts the same eight skill folders in `.claude/skills/`. Both Claude modes create a project `CLAUDE.md` with an import for the shared `AGENTS.md` when `CLAUDE.md` is missing.
 
 ```text
 libft/
 ├── .claude/
 │   └── skills/        # The same eight skill folders shown above
+├── .tutor/
+│   ├── learning-journey.md
+│   └── progress.md
 ├── AGENTS.md          # Shared student policy
 ├── CLAUDE.md          # Contains @AGENTS.md
 ├── Makefile
@@ -71,7 +82,9 @@ libft/
 └── ft_strlen.c
 ```
 
-If you already have an `AGENTS.md`, merge [the student policy](templates/AGENTS.md) into it before tutoring. If the installer reports an `AGENTS.override.md` conflict, review the override with your team. Codex gives it priority in the same directory. The installer also reports conflicting skill files so you can integrate updates without losing local changes.
+With `--policy-only`, the installer skips copying skills and preserves any already in the project.
+
+Reruns copy missing files and preserve existing regular policy and learning files. Merge template updates manually to retain local instructions and learner notes. If you already have an `AGENTS.md`, merge the student policy into it before tutoring. An `AGENTS.override.md` blocks the install. Review it before retrying, since Codex gives it priority in the same directory. A conflicting installed skill blocks a full install until you resolve it. [Student policy](templates/AGENTS.md)
 
 If you already have a `CLAUDE.md`, the installer preserves it. Add `@AGENTS.md` on its own line if the file doesn’t already import the shared policy.
 
@@ -90,7 +103,7 @@ claude
 
 ### Run in `42-devbox`
 
-Install into the host project first. `42-devbox` mounts the workspace at `/workspace` by default, so both containers can see the tutor files installed in `/workspace/libft`. If you set `WORKSPACE_DIR`, point it at the host directory that contains your projects.
+Use the policy-only command above to install the shared files into the host project. Both agent containers bind-mount `WORKSPACE_DIR` at `/workspace` and link skills from the live Tutor checkout at startup. Keep the checkout inside the mounted workspace. `TUTOR_DIR` defaults to `42-tutor` and is relative to `WORKSPACE_DIR`. The default skills source inside the container is `/workspace/42-tutor/.agents/skills`.
 
 From `workspace/42-tutor`, move into the `42-devbox` checkout and launch your tool in the mounted project:
 
@@ -123,10 +136,11 @@ Edit the shared workflows under `.agents/skills/` in the tutor checkout. Use the
 ### Check installation and discovery
 
 1. Install into a disposable learner project outside the tutor checkout, preferably with a space in its path. Include a learner-written example and sample subject and rubric excerpts.
-2. Run the installer twice. Both runs should succeed and the second should preserve file contents.
-3. Launch the tool from the project root. Check the Codex `/skills` picker or the Claude Code slash menu for all eight `42-` skills. Ask the tool to summarize its project instructions and confirm they include the assessed-work boundary.
-4. Add an unrelated instruction to the project’s `AGENTS.md` and reinstall. Verify that the instruction survives and the installer gives merge guidance.
-5. Edit one installed `SKILL.md` and reinstall. Verify that the installer reports a conflict and preserves your edit. Restore the original skill before checking activation.
+2. Check that `AGENTS.md`, `.tutor/learning-journey.md`, and `.tutor/progress.md` are present. Add a learner note to the tracker and rerun the installer. Verify that the note survives.
+3. In a fresh project, repeat with `--policy-only`. Verify that it installs the three shared files and leaves the project skill directories absent. For Claude Code, also check the `@AGENTS.md` import.
+4. Launch from the full-install project for local discovery or the policy-only project inside `42-devbox`. Check the Codex `/skills` picker or the Claude Code slash menu for all eight `42-` skills. Ask the tool to summarize its project instructions and confirm they include the assessed-work boundary.
+5. Add an unrelated instruction to the project’s `AGENTS.md` and reinstall. Verify that the instruction survives and the installer gives merge guidance.
+6. In the full-install project, edit one installed `SKILL.md` and reinstall. Verify that the installer reports a conflict and preserves your edit. Restore the original skill before checking activation.
 
 ### Check activation and tutoring behavior
 
