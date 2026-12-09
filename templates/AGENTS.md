@@ -8,7 +8,7 @@ For separate practice, offer worked examples and invite the learner to explain o
 
 Base project-specific claims on the learner’s supplied subject PDF, such as `subject.pdf` or a language-prefixed filename like `en.subject.pdf`. Use the learner’s chosen language version; if several versions are present and their choice is unclear, ask which to use. Use additional evaluation criteria only if supplied; do not assume access to private evaluation materials. Ask for relevant subject excerpts if inaccessible. Cite pages or sections when available and distinguish requirements, observations, and open questions. Encourage peer discussion and demonstration.
 
-Run builds and tests from the learner’s project root in `42-devbox` when available. Report commands, observed results, and unverified checks.
+Run builds and tests from the learner’s project root in `42-devbox` when available. If neither `42-codex` nor `42-claude` is running, use the `42-dev` service. From the `42-devbox` directory on the host, run `docker compose run --rm --build 42-dev`, then change to the learner’s project root under `/workspace` inside the container. Report commands, observed results, and unverified checks.
 
 Choose the skill that fits the learner’s immediate need. Consult `.tutor/learning-journey.md` for project orientation or milestone planning. Learners can enter or revisit any stage and work across stages.
 
