@@ -65,7 +65,7 @@ All installation modes add `AGENTS.md`, `.tutor/learning-journey.md`, and `.tuto
 
 ## Using the tutor
 
-Supply your project’s `en.subject.pdf` and describe what you need. For example:
+Supply your project or practice task’s subject document, such as `subject.txt` or `en.subject.pdf`, and describe what you need. For example:
 
 > My subject is `en.subject.pdf` and my attempt is in `src/`. My program hangs on empty input. Help me work out what to inspect.
 
@@ -75,7 +75,7 @@ Let the tutor choose a skill for your current need. To select explicitly, use `/
 
 | Need | Skill |
 | --- | --- |
-| Interpret requirements or check subject compliance | `42-subject-analyzer` |
+| Interpret a subject document or check subject compliance | `42-subject-analyzer` |
 | Get unstuck or plan a checkable milestone | `42-socratic-tutor` |
 | Explore a concept through a small example | `42-concept-explorer` |
 | Compare your proposed designs and trade-offs | `42-design-reasoning` |
@@ -94,7 +94,8 @@ You can enter at any point. The installed `.tutor/learning-journey.md` maps acti
 
 - **Request a save:** say “Save my progress” or invoke `42-progress-checkpoint`. This authorises an update to the current project’s `.tutor/progress.md`, preserving your notes and recording evidence, remaining gaps, and a next action.
 - **Accept an offered checkpoint:** the tutor may offer to save after a milestone or practice exercise. It waits for your agreement before writing.
-- **Resume next session:** the tutor reads the record at session start. You can say “Resume from my progress.”
+- **Subject selection:** checkpoints remember the subject file used, preferably as a project-relative path, plus its language and version when known. Without a supplied or saved selection, the tutor looks for `subject.*` and `*.subject.*` and clarifies ambiguous choices.
+- **Resume next session:** the tutor reads the record at session start and reuses the saved subject selection unless you supply another file. Missing or inaccessible selections are resolved before relying on subject-specific claims. You can say “Resume from my progress.”
 
 The record stays project-local; earlier-project lessons are available only when you supply them. See the [progress template](tutor-templates/progress.md) for the fields.
 

@@ -3,7 +3,7 @@
 Student-owned learning record. Update with the learner’s agreement and record observable evidence.
 
 - Project and subject:
-- Subject PDF path, language, and version (or unknown):
+- Selected subject file path, language, and version (or unknown):
 - Additional evaluation criteria, if supplied:
 - Started:
 - Last updated:
