@@ -1,6 +1,6 @@
 # 42 Tutor
 
-42 Tutor uses Codex or Claude Code to help 42 Singapore learners interpret subjects, reason through problems, and practise explaining their work to peers. Bring your own attempt: you write, test, and defend your assessed implementation. See the [student policy](templates/AGENTS.md).
+42 Tutor uses Codex or Claude Code to help 42 Singapore learners interpret subjects, reason through problems, and practise explaining their work to peers. Bring your own attempt: you write, test, and defend your assessed implementation. See the [student policy](tutor-templates/AGENTS.md).
 
 The skills are a starting point. Refine them or develop new ones as your learning style evolves, while preserving your responsibility for assessed work.
 
@@ -88,7 +88,7 @@ Let the tutor choose a skill for your current need. To select explicitly, use `/
 | Reflect on a milestone and apply a lesson elsewhere | `42-learning-retrospective` |
 | Save a learning checkpoint | `42-progress-checkpoint` |
 
-You can enter at any point. The installed `.tutor/learning-journey.md` maps activities to skills; see the [journey template](templates/learning-journey.md). You can also express preferences, such as “Give me smaller hints and time to predict before explaining.”
+You can enter at any point. The installed `.tutor/learning-journey.md` maps activities to skills; see the [journey template](tutor-templates/learning-journey.md). You can also express preferences, such as “Give me smaller hints and time to predict before explaining.”
 
 ## Save and resume
 
@@ -96,13 +96,13 @@ You can enter at any point. The installed `.tutor/learning-journey.md` maps acti
 - **Accept an offered checkpoint:** the tutor may offer to save after a milestone or practice exercise. It waits for your agreement before writing.
 - **Resume next session:** the tutor reads the record at session start. You can say “Resume from my progress.”
 
-The record stays project-local; earlier-project lessons are available only when you supply them. See the [progress template](templates/progress.md) for the fields.
+The record stays project-local; earlier-project lessons are available only when you supply them. See the [progress template](tutor-templates/progress.md) for the fields.
 
 ## Updates and troubleshooting
 
 Rerun the installer to add missing files. Existing regular policy and learning files are preserved; merge template updates manually to retain local instructions and learner notes.
 
-- **Existing `AGENTS.md`:** merge the [student policy](templates/AGENTS.md) before tutoring.
+- **Existing `AGENTS.md`:** merge the [student policy](tutor-templates/AGENTS.md) before tutoring.
 - **Existing `CLAUDE.md`:** add `@AGENTS.md` on its own line if missing; the installer preserves the file.
 - **`AGENTS.override.md`:** blocks installation because it takes priority over `AGENTS.md` in the same directory. Review it before retrying.
 - **Conflicting installed skill:** blocks a full install. Review and merge your customisation with the checkout’s version before retrying.
@@ -112,11 +112,26 @@ Rerun the installer to add missing files. Existing regular policy and learning f
 
 | Content | Location |
 | --- | --- |
-| Teaching workflows | `.agents/skills/` |
-| Student policy | `templates/AGENTS.md` |
-| Learning stages and skill mappings | `templates/learning-journey.md` |
-| Progress fields | `templates/progress.md` |
+| Teaching workflows | `tutor-skills/` |
+| Maintainer workflows | `.agents/skills/` |
+| Student policy | `tutor-templates/AGENTS.md` |
+| Learning stages and skill mappings | `tutor-templates/learning-journey.md` |
+| Progress fields | `tutor-templates/progress.md` |
+
+The installer distributes only `tutor-skills/` and `tutor-templates/`. Reserve `.agents/skills/` for maintainer workflows as they are added.
 
 When changing a workflow, review its discovery description, evaluation scenarios, and journey mappings together.
 
-See [Evaluate 42 Tutor](docs/evaluation.md) for installation, discovery, and behavioural checks for Codex and Claude Code.
+Maintainer skills are available from this checkout under `.agents/skills/`; they are not installed into learner projects.
+
+| Need | Skill |
+| --- | --- |
+| Adapt an existing teaching workflow to preferences or evidence | `refine-tutor-skill` |
+| Develop a distinct teaching capability | `add-tutor-skill` |
+| Evaluate a selected tutor skill’s discovery and tutoring behavior | `evaluate-tutor-skill` |
+| Verify installation, preservation, conflicts, and discovery | `check-tutor-installation` |
+| Review consistency across policy, workflows, templates, and documentation | `audit-tutor-consistency` |
+
+See [Evaluate 42 Tutor](evals/README.md) for installation, discovery, and behavioural checks for Codex and Claude Code.
+
+Keep generated evaluation logs, snapshots, and temporary scripts locally under `.evidence/<run-date>/`; this directory is ignored by Git. Commit evaluation definitions and concise scorecards under `evals/`, including setup details, results, and useful transcript excerpts. Scorecards should identify locally retained evidence without linking to files absent from a fresh clone. Keep reusable evaluation runners in version control rather than in `.evidence/`.

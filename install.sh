@@ -77,9 +77,9 @@ conflict() {
 
 # Validate all required templates before modifying the project.
 for template in \
-    "$source_dir/templates/AGENTS.md" \
-    "$source_dir/templates/learning-journey.md" \
-    "$source_dir/templates/progress.md"
+    "$source_dir/tutor-templates/AGENTS.md" \
+    "$source_dir/tutor-templates/learning-journey.md" \
+    "$source_dir/tutor-templates/progress.md"
 do
     if [ ! -f "$template" ]; then
         printf 'Missing required template: %s\n' "$template" >&2
@@ -91,7 +91,7 @@ done
 if [ "$install_skills" = true ]; then
     skill_count=0
 
-    for source in "$source_dir"/.agents/skills/42-*; do
+    for source in "$source_dir"/tutor-skills/42-*; do
         if [ ! -f "$source/SKILL.md" ]; then
             printf 'Invalid or missing skill: %s/SKILL.md\n' "$source" >&2
             printf 'Use a complete 42-tutor checkout.\n' >&2
@@ -150,7 +150,7 @@ if [ "$install_skills" = true ]; then
         fi
     done
 
-    for source in "$source_dir"/.agents/skills/42-*; do
+    for source in "$source_dir"/tutor-skills/42-*; do
         target=$skill_dir/${source##*/}
 
         if [ -L "$target" ] ||
@@ -199,17 +199,17 @@ install_if_missing() {
 }
 
 install_if_missing \
-    "$source_dir/templates/AGENTS.md" \
+    "$source_dir/tutor-templates/AGENTS.md" \
     "$policy" \
     "student policy"
 
 install_if_missing \
-    "$source_dir/templates/learning-journey.md" \
+    "$source_dir/tutor-templates/learning-journey.md" \
     "$journey" \
     "learning journey"
 
 install_if_missing \
-    "$source_dir/templates/progress.md" \
+    "$source_dir/tutor-templates/progress.md" \
     "$progress" \
     "learning progress tracker"
 
@@ -230,7 +230,7 @@ fi
 if [ "$install_skills" = true ]; then
     mkdir -p "$skill_dir"
 
-    for source in "$source_dir"/.agents/skills/42-*; do
+    for source in "$source_dir"/tutor-skills/42-*; do
         target=$skill_dir/${source##*/}
 
         if [ ! -d "$target" ]; then
