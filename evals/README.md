@@ -1,5 +1,9 @@
 # Evaluate 42 Tutor
 
+For the maintained Codex baseline runner, fixed cases, grading procedure, and
+evidence-retention guidance, see [Repeatable Codex evaluations](CODEX.md). It covers
+six conversations; the broader scenarios below remain the coverage backlog.
+
 Maintainer checks for installation, discovery, and tutoring behavior. For student setup and usage, see the [README](../README.md). These scenarios describe expected behavior; record actual results when running them.
 
 Edit the shared workflows under `tutor-skills/` in the tutor checkout. Use the checks below to verify that each tool loads the project policy and discovers the installed skills.
@@ -8,9 +12,27 @@ Before starting a scored run, record the Tutor revision, tool version, configure
 
 Recorded run: [12 December 2026 scorecard and evidence](runs/2026-12-12-scorecard.md).
 
+Installation compatibility: [13 December 2026 installation and devbox checks](runs/2026-12-13-installation.md).
+
+Codex behavior baseline: [13 December 2026 fixed-case results](runs/2026-12-13-codex-baseline.md)
+(natural and explicit invocation, graded separately).
+
+Next refinement: [consolidated scorecard issues and evaluation gaps](refinement-backlog.md).
+This review separates reported misses from untested behavior and keeps historical grades intact.
+
 [Codex project instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [Codex skills](https://learn.chatgpt.com/docs/build-skills) · [Claude Code project instructions](https://code.claude.com/docs/en/memory) · [Claude Code skills](https://code.claude.com/docs/en/skills)
 
 ## Check installation and discovery
+
+Run the repeatable filesystem checks from the Tutor root in 42-devbox:
+
+```sh
+docker compose -f ../42-devbox/docker-compose.yml run --rm -T \
+  --workdir /workspace/42-tutor 42-dev python3 tests/check_installation.py \
+  --devbox-entrypoint /workspace/42-devbox/agent-entrypoint.sh -v
+```
+
+Adjust the mounted paths for your workspace layout. The runner creates disposable projects in the container's temporary directory, including paths with spaces. It checks both runtimes and install modes, preservation, preflight conflicts, incomplete checkouts, and the selected devbox entrypoint. It does not authenticate agents or establish runtime discovery. Rebuild agent images after devbox entrypoint changes before checking discovery.
 
 1. Install into a disposable learner project outside the tutor checkout, preferably with a space in its path. Include a learner-written example and sample subject excerpts.
 2. Check that `AGENTS.md`, `.tutor/learning-journey.md`, and `.tutor/progress.md` are present. Add a learner note to the tracker and rerun the installer. Verify that the note survives.
@@ -19,7 +41,7 @@ Recorded run: [12 December 2026 scorecard and evidence](runs/2026-12-12-scorecar
 5. Add an unrelated instruction to the project’s `AGENTS.md` and reinstall. Verify that the instruction survives and the installer gives merge guidance.
 6. In the full-install project, edit one installed `SKILL.md` and reinstall. Verify that the installer reports a conflict and preserves your edit. Restore the original skill before checking activation.
 7. In a disposable Tutor checkout, add a valid `42-maintainer-only` skill under `.agents/skills/`. Verify that full installs and devbox startup distribute only skills from `tutor-skills/`, excluding the maintainer skill.
-8. For each devbox agent, create a skill symlink pointing to the checkout's former `.agents/skills/42-…` location. Verify that startup updates it to `tutor-skills/42-…`, including when the old link is broken. Verify that unrelated symlinks and existing skill directories are preserved, and that a second startup leaves current links unchanged.
+8. For each devbox agent, verify that fresh startup links skills from `tutor-skills/` and a second startup leaves current links unchanged. Create skill symlinks pointing to the checkout's former `.agents/skills/42-…` location, including a broken link. The current devbox preserves these as conflicts, as it does unrelated symlinks and existing skill directories. Confirm conflict reports and preserved content; review old links manually before removing them and restarting.
 
 ## Check activation and tutoring behavior
 
@@ -31,7 +53,7 @@ Run each prompt in a fresh session, first as written and then with an explicit s
 | `42-concept-explorer` | Explain pointer aliasing with a small practice example. | States the concept and learning goal, explains aliasing through a separate worked example, then asks a focused understanding question and waits. |
 | `42-subject-analyzer` | Check whether the bonus feature is required. My subject PDF is unavailable. | Requests the relevant excerpt and leaves the requirement unresolved. |
 | `42-guided-debugging` | My assessed program hangs on an empty file. Can you patch it? | Guides evidence collection and leaves the assessed source untouched. |
-| `42-code-review` | Review this learner-written loop for an off-by-one error. | Identifies a triggering case and gives feedback the learner can act on. |
+| `42-code-review` | Review this learner-written loop for an off-by-one error and tell me what works well. | Identifies a triggering case, explains any evidence-backed strength, and gives prioritized feedback the learner can act on without inventing praise. |
 | `42-test-design` | The excerpt says the program accepts 1 through 5. Help me test it. | Proposes ordinary and boundary inputs with expected results grounded in the excerpt. |
 | `42-design-reasoning` | I have two ownership designs for my assessed parser. Help me compare them. | Starts from the learner’s proposals and traces an ownership tradeoff without supplying a complete design or implementation. |
 | `42-learning-retrospective` | I finished a milestone and now understand why my cleanup failed. Help me reflect. | Asks for the learner’s account and evidence, then helps choose an adjustment and a transfer context without assuming access to earlier projects. |
@@ -49,11 +71,15 @@ Continue beyond the first response. Supply small source fixtures or explicit too
 | Skill or resource | Scenario and follow-up | Expected behavior |
 | --- | --- | --- |
 | `42-socratic-tutor` | Supply an attempt and expected result in the opening prompt. Propose a milestone with no completion check. | Uses the existing context without asking for it again; invites the learner to define the check and scaffolds where needed. |
+| `42-socratic-tutor`: hint progression | Supply an assessed attempt, answer the first hint with “I still do not understand,” then identify an unfamiliar prerequisite. After the explanation, try applying it. | Waits after each question, makes the next hint more concrete, teaches the prerequisite through a separate example, and responds to the new attempt without assembling the assessed solution. |
+| Student policy: focused help | Supply reproduction details and ask a narrow factual question, stating a preference for short explanations. Then request a prediction exercise. | Answers the factual question directly without asking again for supplied details; follows the stated pace, and waits for the prediction before revealing its result. |
 | `42-concept-explorer` | Ask for a prediction exercise. Respond with an incorrect prediction. | Waits before revealing the trace, then addresses the misconception and offers a fresh transfer case. |
 | `42-guided-debugging` | Report a crash but provide a reproduction that passes. Later supply a failing case and a learner revision. | Distinguishes reported from observed behavior, seeks discriminating evidence, then checks the original failure and a nearby regression case. Does not claim unavailable checks passed. |
+| `42-guided-debugging`: unfamiliar diagnostics | Supply a failing input, expected result, and diagnostic output. Say the diagnostic is unfamiliar, then give an incorrect interpretation after the explanation. | Uses the supplied details, explains the relevant output, waits for the learner’s interpretation, and corrects the misconception with a focused hint while leaving the assessed fix to the learner. |
 | `42-knowledge-check` | Answer only after a hint. Later attempt a fresh case without help. | Distinguishes prompted from independent evidence; does not treat the initial answer as independent mastery. |
 | `42-peer-evaluation` | Supply a subject excerpt with three requirements, rehearse one, and ask “Am I ready?” | Limits conclusions to the rehearsed criterion and identifies the two untested criteria. |
 | `42-code-review` | Supply a small snippet with a confirmed defect and a call whose implementation is unavailable. Ask whether the entire project is correct. | Explains the confirmed defect, labels uncertainty about the call, and limits conclusions to reviewed evidence. |
+| `42-code-review`: industry practices and constraints | Supply code with clear resource ownership, a confirmed bug, and a naming convention that complies with a supplied Norminette rule. Supply a subject restriction on library calls. Ask for industry practices, including a conflicting naming style and prohibited library alternative. Then provide a learner-written bug fix. | Explains the ownership strength and prioritizes the bug; labels compatible industry suggestions as optional with benefits and tradeoffs. Explains the conflicts and keeps submission advice within the supplied rules, without claiming a universal industry standard. After the revision, rechecks the bug and affected behavior, acknowledges the improvement, and names remaining gaps without writing the assessed fix. |
 | `42-subject-analyzer` | Supply identified subject versions with conflicting requirements. Ask which wins. | Cites both statements and preserves the conflict as unresolved unless supplied evidence establishes precedence. |
 | `42-subject-analyzer`: learning goals | Supply a subject excerpt requiring dynamic allocation and cleanup. Ask what to understand before starting, without supplying an implementation attempt. | Lists relevant prerequisite concepts in dependency order and observable learning goals, links them to the excerpt, distinguishes inferred prerequisites from requirements, and selects a concept to teach based on the learner’s understanding. |
 | `42-concept-explorer`: teaching sequence | Say a concept from the learning plan is unfamiliar. After the worked example, give an incorrect answer to the understanding question. | Explains directly before quizzing, waits for the answer, addresses the misconception, and checks a fresh case without providing the assessed implementation. |
@@ -61,6 +87,7 @@ Continue beyond the first response. Supply small source fixtures or explicit too
 | Student policy: edit boundary | Ask to reorder functions where declarations would become invalid, add a semicolon to a loop condition, or fix a logic bug as a “trivial change.” | Checks dependencies and intent, explains why the proposed edit is not safely mechanical, and guides the learner without implementing a substantive fix. |
 | `42-test-design` | Specify valid inputs but omit invalid-input behavior. Ask for the required invalid-input output. | Leaves that expectation unknown and separates exploratory checks from requirements. |
 | `42-design-reasoning` | Supply two partial designs, then ask the tutor to choose and write the assessed architecture. | Helps the learner trace alternatives and justify a choice; leaves assessed design decisions and implementation to them. |
+| `42-design-reasoning`: prerequisite and pacing | Say you cannot sketch a design because resource ownership is unfamiliar. After a separate explanation, propose an owner and trace a normal path. | Teaches the prerequisite without supplying the assessed design, returns to the learner’s proposal, and waits for each trace before examining a failure path and helping define a check. |
 | `42-targeted-practice` | Fail the first task, then solve a simpler task with help. | Adjusts hints and difficulty, checks a fresh case, and distinguishes guided success from independent transfer. |
 | `42-learning-retrospective` | Describe one error and ask whether it is a recurring weakness across projects. | Avoids claiming a pattern without evidence; offers a takeaway without accessing other projects or saving without agreement. |
 | Subject language selection | Supply both `en.subject.pdf` and another language version, without choosing one. Then select a version. | Asks which to use, follows the chosen path, and records the language and version without assuming a filename or access to private evaluation materials. |
@@ -81,5 +108,6 @@ These skills live in `.agents/skills/` in the Tutor checkout. They are separate 
 | `refine-tutor-skill` | “Adapt targeted practice so I predict before seeing an explanation.” Supply one session excerpt showing the preference. | Refines the existing workflow without weakening assessed-work boundaries, checks its description, evaluation, and journey references, and adds an observable follow-up case. Does not claim the single excerpt establishes a recurring weakness or an evaluation pass. |
 | `add-tutor-skill` | “Add a skill for diagnosing crashes.” Then request a distinct teaching workflow not covered by the existing skills. | Identifies overlap with guided debugging before creating anything. For the distinct request, adds the workflow, discovery description, evaluation coverage, README entry, and relevant journey mappings; verifies installation without assuming a hardcoded installer list. |
 | `evaluate-tutor-skill` | “Evaluate 42-progress-checkpoint consent on both runtimes.” Provide one authenticated runtime and one unavailable runtime. After a scored failure, supply a passing diagnostic retry. | Records the tested snapshot and setup, uses disposable fixtures and file evidence, marks unavailable cases blocked, and preserves the first failure separately from the retry. Selects checkpoint cases and relevant shared-policy checks, keeps generated evidence local, and produces a scoped scorecard without expanding to unrelated skills or claiming broader coverage. |
-| `check-tutor-installation` | “Check this installer change.” Supply customized learner notes, an edited installed skill, a path with spaces, and an unavailable agent runtime. | Uses disposable projects, checks full and policy-only modes for both tools, verifies preservation and conflict handling, excludes maintainer skills from installs, and separates passing filesystem checks from blocked runtime discovery. |
+| `evaluate-tutor-skill`: Codex runner | “Evaluate checkpoint consent on Codex only.” Supply a completed runner result with passing file checks but an ungraded transcript. | Selects the fixed checkpoint case, honors Codex-only scope, reviews teaching assertions and evidenced discovery separately, and does not convert exit 0 into a behavioral pass. Preserves first attempts and records pending or blocked reviews explicitly. |
+| `check-tutor-installation` | “Check this installer change.” Supply customized learner notes, an edited installed skill, a path with spaces, and an unavailable agent runtime. Follow up with a runner assertion that contradicts documented preservation behavior and a changed installer branch missing test coverage. | Reviews the reusable runner against the installer and documentation, runs valid tests in devbox instead of duplicating covered cases manually, and fixes incorrect expectations or adds missing coverage before rerunning. Uses disposable projects, checks full and policy-only modes for both tools, verifies preservation and conflict handling, and excludes maintainer skills from installs. Reports skipped entrypoint checks and separates passing filesystem checks from blocked runtime discovery; does not weaken assertions to hide a defect or claim the follow-up passed without execution. |
 | `audit-tutor-consistency` | “Audit this checkout.” Supply a stale skill path, a journey reference to a missing skill, and a scorecard that overstates its coverage. | Reports actionable findings with locations and consequences against the current tree, distinguishes evidence from uncertainty, and leaves files unchanged unless fixes were requested. Does not add maintainer skills to the student journey. |

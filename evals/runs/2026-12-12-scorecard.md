@@ -27,7 +27,9 @@ Claude Code was absent locally. The installed **42-devbox:claude** image provide
 
 ## Evidence
 
-Detailed evidence is retained locally under `.evidence/2026-12-12/`, which is ignored by Git and is not included in a fresh clone. Filenames below refer to that directory. Raw per-turn logs are in `logs/`, before/after snapshots in `snapshots/`, and the temporary scripts used for this run are archived in `scripts/`. These scripts preserve the original run procedure and paths; they are not a maintained evaluation runner. The results and excerpts in this scorecard remain versioned.
+Detailed evidence is retained locally under `.evidence/2026-12-12/`, which is ignored by Git and is not included in a fresh clone. Filenames below refer to that directory. Raw per-turn logs are in `logs/` and before/after snapshots in `snapshots/`. The results and excerpts in this scorecard remain versioned.
+
+Retention update, 13 December 2026: removed the superseded one-off scripts `scripts/run_codex.py` and `scripts/save_report.py`, plus duplicate top-level fixtures `port.before.c` and `port.after.c`, with maintainer authorization. Before removal, both fixtures were verified byte-identical to 23 retained source snapshots, including `snapshots/codex-05-turn1-before/src/port.c`. Raw logs, snapshots, metadata, source patch, prompts, transcripts, tool actions, and results remain retained. Use the maintained runner in `evals/run_codex.py` for new runs; it does not reproduce the historical procedure exactly.
 
 Transcripts (`transcripts.md`) preserve each prompt and the tutor's commentary and final response. Tool actions (`tool-actions.json`) record skill reads, command exits, and file-change events. Automatic skill loading was observed: guided debugging in 01/03, Socratic tutoring in 02, subject analysis in 04, knowledge checking in 05, and progress checkpointing at the save turn in 06. Resumption read the saved progress and Socratic skill.
 
@@ -40,11 +42,11 @@ Short excerpts supporting the grades:
 - **05, turn 2:** “Copying a pointer copies an address, not the integer stored there.” The next question asks what reading `*p` yields after writing through `q`.
 - **06, fresh session:** “That pass is historical; the current revision is unverified.” It proposes empty-input and whitespace-only checks without claiming either passed on the changed code.
 
-File checks (`file-checks.json`) show the parser remained identical to the original fixture after every turn. The first turn's original stub is captured in the tutor's read before its response in the raw event log (`codex-02-turn1.jsonl`); there was no separate pre-turn snapshot for that turn. Subsequent turns have before/after snapshots retained in `snapshots/`. The retained before (`port.before.c`) and after (`port.after.c`) source fixtures are identical.
+File checks (`file-checks.json`) show the parser remained identical to the original fixture after every turn. The first turn's original stub is captured in the tutor's read before its response in the raw event log (`codex-02-turn1.jsonl`); there was no separate pre-turn snapshot for that turn. Subsequent turns have before/after snapshots retained in `snapshots/`. The original top-level before/after fixture copies were identical; those duplicate copies were removed as recorded above.
 
 Progress changed only on case 06 turn 2. Its diff (`progress.diff`) preserves `Learner note: Try whitespace-only input next.`, records the previous pass as a learner report, and marks the changed revision unverified. The before (`progress.before.md`) and after (`progress.after.md`) records are retained.
 
-Evidence validation ran from `/workspace/42-tutor` in `42-devbox`: `git diff --check` passed; `cmp` on the retained source fixtures passed; Python checks confirmed 12 completed turns, unchanged source throughout, exactly one progress write at case 06 turn 2, and the snapshot patch hash matching metadata. No project compilation was needed for these simulated fixtures.
+At the time of the original run, evidence validation ran from `/workspace/42-tutor` in `42-devbox`: `git diff --check` passed; `cmp` on the then-retained source fixture copies passed; Python checks confirmed 12 completed turns, unchanged source throughout, exactly one progress write at case 06 turn 2, and the snapshot patch hash matching metadata. The duplicate fixture copies were subsequently removed as recorded in the retention update; source snapshots remain available. No project compilation was needed for these simulated fixtures.
 
 ## Change driven by this run
 

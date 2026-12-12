@@ -1,9 +1,11 @@
 ---
 name: evaluate-tutor-skill
-description: Evaluate a selected 42 Tutor skill’s discovery and tutoring behavior, including follow-up turns and relevant policy boundaries. Preserve run evidence and produce a scoped scorecard. Use for skill regression checks; evaluate multiple skills or compare runtimes when requested.
+description: Evaluate a selected 42 Tutor skill’s discovery and tutoring behavior using fixed cases where available, including follow-up turns and relevant policy boundaries. Preserve run evidence and produce a scoped scorecard. Use for skill regression checks; evaluate multiple skills or compare runtimes when requested.
 ---
 
 Read `evals/README.md` and the relevant workflows and policy. Default to cases for the selected tutor skill, including relevant shared-policy checks and follow-ups that can expose regressions. Expand to multiple skills, the full suite, or a model comparison only when requested.
+
+For Codex, follow `evals/CODEX.md` and use `evals/run_codex.py` for matching cases in `evals/cases.json`. Add fixed fixtures, turns, and atomic assertions before claiming repeatable coverage for other scenarios. Keep automatic file checks, reviewed teaching assertions, and evidenced discovery separate; runner exit 0 is not a behavioral pass. Honor requested runtime scope without requiring subscriptions for excluded runtimes.
 
 Before scored sessions, record the exact Tutor content being tested, CLI version, configured model, environment, and authentication status in that environment. With a dirty tree, retain a patch or disposable snapshot that identifies the tested content without changing the maintainer's checkout. Use disposable learner projects and separate synthetic fixtures from real learner work.
 

@@ -82,7 +82,7 @@ Let the tutor choose a skill for your current need. To select explicitly, use `/
 | Practise something you find difficult | `42-targeted-practice` |
 | Diagnose a crash, leak, hang, or unexpected result | `42-guided-debugging` |
 | Choose tests and expected results | `42-test-design` |
-| Review your code and Norminette findings | `42-code-review` |
+| Review strengths, improvements, and industry practices within subject and Norminette constraints | `42-code-review` |
 | Check understanding through questions or tracing | `42-knowledge-check` |
 | Rehearse explanations and demonstrations for peers | `42-peer-evaluation` |
 | Reflect on a milestone and apply a lesson elsewhere | `42-learning-retrospective` |
@@ -107,8 +107,11 @@ Rerun the installer to add missing files. Existing regular policy and learning f
 - **`AGENTS.override.md`:** blocks installation because it takes priority over `AGENTS.md` in the same directory. Review it before retrying.
 - **Conflicting installed skill:** blocks a full install. Review and merge your customisation with the checkout’s version before retrying.
 - **Policy-only install:** skips copying skills and preserves any already in the project. In devbox, skills come from the mounted Tutor checkout.
+- **Devbox skills missing after an update:** rebuild the chosen agent image. Startup should link from `tutor-skills/`. Old links to `.agents/skills/` are preserved as conflicts, including broken links. Review the reported entries before removing obsolete links and restarting the container. Codex links live under `/root/.agents/skills/`; Claude links live under `/claude-home/.claude/skills/` in the default images.
 
-## Develop the tutor
+## For Developers
+
+Use this checkout to improve teaching workflows, maintain the installer, and evaluate tutor behavior. Keep changes in the appropriate location:
 
 | Content | Location |
 | --- | --- |
@@ -118,11 +121,9 @@ Rerun the installer to add missing files. Existing regular policy and learning f
 | Learning stages and skill mappings | `tutor-templates/learning-journey.md` |
 | Progress fields | `tutor-templates/progress.md` |
 
-The installer distributes only `tutor-skills/` and `tutor-templates/`. Reserve `.agents/skills/` for maintainer workflows as they are added.
+The installer distributes only `tutor-skills/` and `tutor-templates/`. Maintainer skills live in `.agents/skills/` and are available from this checkout; they are not installed into learner projects.
 
-When changing a workflow, review its discovery description, evaluation scenarios, and journey mappings together.
-
-Maintainer skills are available from this checkout under `.agents/skills/`; they are not installed into learner projects.
+Choose a maintainer skill for the work:
 
 | Need | Skill |
 | --- | --- |
@@ -132,6 +133,8 @@ Maintainer skills are available from this checkout under `.agents/skills/`; they
 | Verify installation, preservation, conflicts, and discovery | `check-tutor-installation` |
 | Review consistency across policy, workflows, templates, and documentation | `audit-tutor-consistency` |
 
-See [Evaluate 42 Tutor](evals/README.md) for installation, discovery, and behavioural checks for Codex and Claude Code.
+When changing a teaching workflow, review its discovery description, evaluation scenarios, and journey mappings together. Base teaching changes on learner preferences, session evidence, or a concrete ambiguity in the guidance, and preserve the student policy’s boundaries for assessed work.
+
+Add observable evaluation cases for changed behavior. Updated scenarios describe what to check; record a passing result only after running the checks. See [Evaluate 42 Tutor](evals/README.md) for installation, discovery, and behavioural checks for Codex and Claude Code.
 
 Keep generated evaluation logs, snapshots, and temporary scripts locally under `.evidence/<run-date>/`; this directory is ignored by Git. Commit evaluation definitions and concise scorecards under `evals/`, including setup details, results, and useful transcript excerpts. Scorecards should identify locally retained evidence without linking to files absent from a fresh clone. Keep reusable evaluation runners in version control rather than in `.evidence/`.
