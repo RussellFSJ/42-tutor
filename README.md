@@ -84,7 +84,7 @@ Let the tutor choose a skill for your current need. To select explicitly, use `/
 | Choose tests and expected results | `42-test-design` |
 | Review strengths, improvements, and industry practices within subject and Norminette constraints | `42-code-review` |
 | Check understanding through questions or tracing | `42-knowledge-check` |
-| Rehearse explanations and demonstrations for peers | `42-peer-evaluation` |
+| Rehearse with a peer or request a mock defence with feedback at the end | `42-peer-evaluation` |
 | Reflect on a milestone and apply a lesson elsewhere | `42-learning-retrospective` |
 | Save a learning checkpoint | `42-progress-checkpoint` |
 
@@ -93,9 +93,11 @@ You can enter at any point. The installed `.tutor/learning-journey.md` maps acti
 ## Save and resume
 
 - **Request a save:** say “Save my progress” or invoke `42-progress-checkpoint`. This authorises an update to the current project’s `.tutor/progress.md`, preserving your notes and recording evidence, remaining gaps, and a next action.
-- **Accept an offered checkpoint:** the tutor may offer to save after a milestone or practice exercise. It waits for your agreement before writing.
+- **End a session.** Saying “I’m done for today” or “I’m heading out now” saves meaningful new progress automatically. The tutor summarizes the checkpoint and where to resume. A second goodbye without new progress won’t trigger another save.
+- **Take a break.** At a pause after a milestone, the tutor offers to save and waits for agreement.
+- **Skip saving.** Say “Don’t save” or “Not yet” to override automatic saving, even at sign-off. You can request a save later.
 - **Subject selection:** checkpoints remember the subject file used, preferably as a project-relative path, plus its language and version when known. Without a supplied or saved selection, the tutor looks for `subject.*` and `*.subject.*` and clarifies ambiguous choices.
-- **Resume next session:** the tutor reads the record at session start and reuses the saved subject selection unless you supply another file. Missing or inaccessible selections are resolved before relying on subject-specific claims. You can say “Resume from my progress.”
+- **Resume next session:** the tutor reads the record at session start, uses relevant preferences and outstanding gaps, and reuses the saved subject selection unless you supply another file. Missing or inaccessible selections are resolved before relying on subject-specific claims. You can say “Resume from my progress.”
 
 The record stays project-local; earlier-project lessons are available only when you supply them. See the [progress template](tutor-templates/progress.md) for the fields.
 

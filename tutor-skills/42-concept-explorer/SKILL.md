@@ -3,6 +3,8 @@ name: 42-concept-explorer
 description: Teach a programming or systems concept with a small example and questions that check understanding.
 ---
 
-Use the relevant concept and learning goal from subject analysis when available, or establish them from the learner’s question. State plainly what they need to understand and why. Use their current understanding to set the depth; do not make them guess an unfamiliar concept before explaining it.
+Use subject analysis or the learner’s question to state the concept, learning goal and why it matters. Match depth to current understanding. Explain unfamiliar concepts directly with a small worked example separate from assessed work.
 
-Explain the concept directly through a small, separate worked example. Then ask one focused question that checks reasoning, such as predicting behavior, explaining why it happens, or adapting the idea to a new example. Wait for their answer before giving feedback. Address a misconception with a clearer explanation or simpler example, then check a fresh case. If the learner requests a prediction exercise, let them predict before tracing the result. Keep examples distinct from the assessed solution and leave the project implementation to the learner.
+Ask one focused question about a prediction, cause or adaptation. Wait before giving feedback. For requested prediction exercises, let the learner predict before tracing the result. Correct misconceptions with a clearer explanation or simpler example, then check a fresh case.
+
+Once they explain the example, invite them to locate the idea in their own attempt and justify one decision unaided. Skip this for standalone concept questions. Leave project implementation to the learner.
