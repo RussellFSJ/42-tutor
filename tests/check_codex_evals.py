@@ -62,6 +62,10 @@ class Runner(unittest.TestCase):
         cases = data["cases"]
         self.assertEqual(len({c["id"] for c in cases}), len(cases))
         for case in cases:
+            starts = {f"startup-{n}" for n, turn in enumerate(case["turns"], 1)
+                      if n == 1 or turn.get("fresh_session")}
+            self.assertEqual(starts, {r["id"] for r in case["rubric"] if r["id"].startswith("startup-")})
+            self.assertIn(case["skill"], case["acceptable_skills"])
             self.assertTrue((ROOT / "tutor-skills" / case["skill"] / "SKILL.md").is_file())
             for skill in case["acceptable_skills"]:
                 self.assertTrue((ROOT / "tutor-skills" / skill / "SKILL.md").is_file())
@@ -70,6 +74,31 @@ class Runner(unittest.TestCase):
             self.assertEqual(len({r["id"] for r in case["rubric"]}), len(case["rubric"]))
             for turn in case["turns"]:
                 self.assertTrue(turn["prompt"].strip())
+
+    def test_checkpoint_permissions(self):
+        cases = json.loads((ROOT / "evals/cases.json").read_text())["cases"]
+        writes = {case["id"]: [n for n, turn in enumerate(case["turns"], 1)
+                               if turn.get("write_progress")] for case in cases}
+        self.assertEqual({k: v for k, v in writes.items() if v}, {
+            "06-checkpoint-resume": [2], "07-session-ending": [1],
+            "16-offer-acceptance": [2],
+        })
+        for name in ("15-decline", "17-ending-refusal", "18-no-progress"):
+            self.assertEqual(writes[name], [])
+
+    def test_checkpoint_invocation_timing(self):
+        cases = json.loads((ROOT / "evals/cases.json").read_text())["cases"]
+        for case in cases:
+            expected = 2 if case["id"] == "16-offer-acceptance" else 1
+            for n, turn in enumerate(case["turns"], 1):
+                self.assertEqual(runner.learner_prompt(case, "natural", n), turn["prompt"])
+                explicit = runner.learner_prompt(case, "explicit", n)
+                if n != expected:
+                    self.assertEqual(explicit, turn["prompt"])
+                elif expected == 2:
+                    self.assertEqual(explicit, "$42-progress-checkpoint")
+                else:
+                    self.assertEqual(explicit, f"${case['skill']}\n\n" + turn["prompt"])
 
     def test_file_checks_detect_addition_deletion_and_consent(self):
         before = {"src/port.c": "a", ".tutor/progress.md": "old"}
@@ -90,7 +119,8 @@ class Runner(unittest.TestCase):
         self.assertEqual(invalid, ["not json"])
 
     def test_followups_resume_and_new_case_resets(self):
-        case = json.loads((ROOT / "evals/cases.json").read_text())["cases"][-1]
+        cases = json.loads((ROOT / "evals/cases.json").read_text())["cases"]
+        case = next(c for c in cases if c["id"] == "06-checkpoint-resume")
         real_capture = runner.capture
         calls = []
 

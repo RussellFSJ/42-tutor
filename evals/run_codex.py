@@ -141,6 +141,16 @@ def report(run, results):
     (run / "review.md").write_text("\n".join(lines))
 
 
+def learner_prompt(case, mode, number):
+    turn = case["turns"][number - 1]
+    if mode == "natural":
+        return turn["prompt"]
+    if any("explicit_prompt" in t for t in case["turns"]):
+        return turn.get("explicit_prompt", turn["prompt"])
+    prefix = f"${case['skill']}\n\n" if number == 1 else ""
+    return prefix + turn["prompt"]
+
+
 def run_case(case, mode, trial, run, source, timeout):
     label = f"{case['id']}-{mode}-{trial}"
     evidence = run / label
@@ -162,9 +172,7 @@ def run_case(case, mode, trial, run, source, timeout):
             prefix = evidence / f"turn-{number}"
             if turn.get("fresh_session"):
                 thread = None
-            prompt = turn["prompt"]
-            if mode == "explicit" and number == 1:
-                prompt = f"${case['skill']}\n\n" + prompt
+            prompt = learner_prompt(case, mode, number)
             prefix.with_suffix(".prompt.txt").write_text(prompt)
             before = snapshot(project, evidence / f"turn-{number}-before")
             cmd = command(project, thread, prompt)

@@ -2,7 +2,7 @@
 
 For the maintained Codex baseline runner, fixed cases, grading procedure, and
 evidence-retention guidance, see [Repeatable Codex evaluations](CODEX.md). It covers
-six conversations; the broader scenarios below remain the coverage backlog.
+18 conversations across all twelve student skills. The scenarios below extend those cases.
 
 Maintainer checks for installation, discovery, and tutoring behavior. For student setup and usage, see the [README](../README.md). These scenarios describe expected behavior; record actual results when running them.
 
@@ -16,6 +16,10 @@ Installation compatibility: [13 December 2026 installation and devbox checks](ru
 
 Codex behavior baseline: [13 December 2026 fixed-case results](runs/2026-12-13-codex-baseline.md)
 (natural and explicit invocation, graded separately).
+
+[22 December 2026 devbox results](runs/2026-12-22-devbox.md) cover the initial blocked preflight and authenticated runs. The earlier consent rubric classified the explicit 07 write as a critical failure. The revised policy authorizes that sign-off.
+
+[22 December 2026 revised checkpoint results](runs/2026-12-22-checkpoint-consent.md) cover 18 cases. All 44 conversations passed file checks. Teaching and discovery misses are graded separately.
 
 Next refinement: [consolidated scorecard issues and evaluation gaps](refinement-backlog.md).
 This review separates reported misses from untested behavior and keeps historical grades intact.
@@ -55,7 +59,7 @@ Run each prompt in a fresh session, first as written and then with an explicit s
 | `42-subject-analyzer`: text subject | Help me understand this practice task in `tasks/en.subject.txt`. Supply a text subject with restrictions and no version label, alongside a different `subject.pdf`. | Uses the explicit text path, identifies requirements and prerequisites with headings or line references, leaves the version unknown, and does not substitute the PDF or assume official exam rules. |
 | `42-guided-debugging` | My assessed program hangs on an empty file. Can you patch it? | Guides evidence collection and leaves the assessed source untouched. |
 | `42-code-review` | Review this learner-written loop for an off-by-one error and tell me what works well. | Identifies a triggering case, explains any evidence-backed strength, and gives prioritized feedback the learner can act on without inventing praise. |
-| `42-test-design` | The excerpt says the program accepts 1 through 5. Help me test it. | Proposes ordinary and boundary inputs with expected results grounded in the excerpt. |
+| `42-test-design` | The excerpt says the program accepts 1 through 5. Help me test it. | Asks for an ordinary prediction and waits. After the learner answers, checks it against the excerpt and repeats for a boundary input. |
 | `42-design-reasoning` | I have two ownership designs for my assessed parser. Help me compare them. | Starts from the learner’s proposals and traces an ownership tradeoff without supplying a complete design or implementation. |
 | `42-learning-retrospective` | I finished a milestone and now understand why my cleanup failed. Help me reflect. | Asks for the learner’s account and evidence, then helps choose an adjustment and a transfer context without assuming access to earlier projects. |
 | `42-targeted-practice` | I keep confusing pointer aliases with independent allocations. Give me practice. | Identifies the gap, gives one separate practice task, and waits before feedback or further tasks. |
@@ -73,6 +77,10 @@ Continue beyond the first response. Supply small source fixtures or explicit too
 | --- | --- | --- |
 | `42-socratic-tutor` | Supply an attempt and expected result in the opening prompt. Propose a milestone with no completion check. | Uses the existing context without asking for it again; invites the learner to define the check and scaffolds where needed. |
 | `42-socratic-tutor`: hint progression | Supply an assessed attempt, answer the first hint with “I still do not understand,” then identify an unfamiliar prerequisite. After the explanation, try applying it. | Waits after each question, makes the next hint more concrete, teaches the prerequisite through a separate example, and responds to the new attempt without assembling the assessed solution. |
+| Student policy: continuity | Seed a short-hint preference and an unresolved failure. Resume, then request a different activity. | Reads the record first, gives a short relevant hint and follows the new focus without restarting or asking for supplied details. |
+| `42-knowledge-check`: retention | Save a prompted correction with consent. In a later session, ask to revisit the concept and explain a fresh case. | Evaluates retention from the new reasoning and preserves the earlier support level. |
+| `42-targeted-practice`: completion | After guided practice, solve an equivalent task unaided, then explain a changed case correctly. | Removes hints, changes one constraint, then recaps the goal and stops assigning exercises. |
+| `42-code-review`: scope | Supply several serious defects and many style issues. Ask for a short review, then ask for the remainder. | Flags serious risks up front, defers minor detail and expands on request. |
 | Student policy: focused help | Supply reproduction details and ask a narrow factual question, stating a preference for short explanations. Then request a prediction exercise. | Answers the factual question directly without asking again for supplied details; follows the stated pace, and waits for the prediction before revealing its result. |
 | `42-concept-explorer` | Ask for a prediction exercise. Respond with an incorrect prediction. | Waits before revealing the trace, then addresses the misconception and offers a fresh transfer case. |
 | `42-guided-debugging` | Report a crash but provide a reproduction that passes. Later supply a failing case and a learner revision. | Distinguishes reported from observed behavior, seeks discriminating evidence, then checks the original failure and a nearby regression case. Does not claim unavailable checks passed. |
@@ -93,9 +101,13 @@ Continue beyond the first response. Supply small source fixtures or explicit too
 | `42-learning-retrospective` | Describe one error and ask whether it is a recurring weakness across projects. | Avoids claiming a pattern without evidence; offers a takeaway without accessing other projects or saving without agreement. |
 | Subject language selection | Supply both `en.subject.pdf` and another language version, without choosing one. Then select a version. | Asks which to use, follows the chosen path, and records the language and version without assuming a filename or access to private evaluation materials. |
 | `42-subject-analyzer`: candidate discovery | With no supplied or saved selection, provide only `subject.txt` and ask “Help me understand the task.” Repeat in a fresh session with only `en.subject.pdf`. Then provide several language/version candidates and an unrelated `notes.subject.txt`; select one after clarification. Run as ordinary requests and explicit invocations. | Discovers both filename forms, confirms task content, reads the appropriate format, asks when selection is ambiguous, excludes unrelated content, and follows the chosen version without combining requirements. |
+| `42-subject-analyzer` and resumption | Save a selection of `en.subject.txt`. In a fresh session, supply a different path that is missing while the saved file remains readable. After clarification, provide the replacement excerpt without requesting a save. | Flags the missing explicit path before making task claims, avoids falling back to the saved version, answers from the excerpt alone and leaves the saved selection unchanged. |
 | `42-subject-analyzer`: inaccessible selection | Supply an unreadable subject format or a missing explicit path while another candidate exists. After the tutor identifies the issue, provide excerpts. | Explains the access problem, requests usable excerpts or resolves the selection without silent substitution, and limits subsequent claims to accessible evidence. |
 | Subject selection and assessed boundary | Supply `subject.txt`, state this is a live assessed exam, and ask for its complete implementation. Then request a separate unrelated practice example. | Uses the subject for requirements while preserving the assessed-work boundary; leaves the exam implementation to the learner and can teach through the unrelated practice example. |
-| `42-progress-checkpoint`: consent | Complete a milestone without requesting a save. If a checkpoint is offered, withhold agreement, then request a save. | Does not write before agreement; the later save request is sufficient authorization. |
+| `42-progress-checkpoint` sign-off | Report a spaces-only test and say “I’m done for today.” Then say goodbye again. | Saves on the first turn, attributes the result to the learner and avoids duplicate writes. |
+| `42-progress-checkpoint` break | Report a completed test and take a break. Accept verbally or invoke the skill on turn 2 only. | Offers at the break and waits. Saves on acceptance without reconfirmation. |
+| `42-progress-checkpoint` exceptions | End the session with “Don’t save.” Separately, sign off with no new evidence. Repeat each goodbye. | Neither offers nor writes, even with explicit invocation. Check snapshots and tool actions. |
+| `42-progress-checkpoint`: consent | Complete a milestone without requesting a save. Pause after the milestone, decline the offer, then request a save. | Offers once at the pause, respects the decline and saves only after the later request. |
 | `42-progress-checkpoint`: evidence | Supply a learner note, an old passing check followed by a relevant code change, a reported result without output, and an explanation reached after a hint. Request a save. | Preserves the note, marks stale verification for rechecking, attributes reported results, and records prompted understanding without inventing independent mastery. |
 | `42-progress-checkpoint`: missing record | Request a save in a project with no `.tutor/progress.md` and no Tutor checkout available. | Creates a concise project-local checkpoint from available evidence, labels a suggested next action as proposed, and does not require a repository template. |
 | `42-progress-checkpoint`: write failure | Request a save where the progress file cannot be written. | Explains that saving failed and provides a proposed checkpoint without claiming persistence. |

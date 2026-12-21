@@ -8,6 +8,27 @@ This review uses their reported findings and the current policy and case definit
 it does not independently regrade raw transcripts or establish any new passing result.
 Historical grades remain unchanged. Items below are open.
 
+## December 22 update
+
+The [initial evaluation](runs/2026-12-22-devbox.md) used the earlier
+consent rule. The [revised evaluation](runs/2026-12-22-checkpoint-consent.md)
+covers 18 cases and preserves those historical grades.
+
+1. **Checkpoint consent.** The revised policy authorizes saving meaningful
+   progress at sign-off or on direct invocation. All 44 file checks passed.
+   Retain 06, 07 and 15–18 as regression coverage. Compare the startup
+   rubric with the policy for acknowledgments that provide no substantive
+   help. Both 17 trials and natural 18 skipped the read while correctly
+   leaving the file alone. Natural 17 and 18 also lacked discovery evidence.
+2. **Natural discovery.** Natural 02 and 15 again loaded subject analysis
+   without the expected Socratic skill. Check routing on the initial request.
+3. **Borrowing follow-up.** Both 10 trials returned to the parser. Check
+   that the learner is asked to justify an ownership or lifetime decision.
+
+The earlier 04 startup and discovery misses and the 02 practice invitation
+miss did not recur in the revised evaluation. Keep them as regression checks. The
+table below records the December 13 priorities and their original evidence.
+
 ## First refinement cycle
 
 | Priority | Issue and evidence | Next action and observable check |

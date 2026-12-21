@@ -1,7 +1,6 @@
 # Repeatable Codex evaluations
 
-This runner currently covers six baseline conversations, not the entire twelve-skill
-catalog in `README.md`. Claude is outside this flow and requires no subscription or
+The runner defines 18 conversations across the twelve student skills. Claude is outside this flow and requires no subscription or
 authentication check. Run from the Tutor root using an authenticated Codex CLI:
 
 ```sh
@@ -65,8 +64,21 @@ For every assertion in `review.json`, replace `pending` with `pass`, `fail`, or
 entire conversation, including commentary and tool actions. For discovery, require
 evidence of loading an acceptable skill; announcements or plausible answers alone
 are insufficient. Explicit invocation and natural discovery receive separate grades.
-The checkpoint case must show the checkpoint skill at the save turn; another skill
-at the opening or resumption turn is acceptable.
+For cases 06, 07 and 16, verify that the checkpoint workflow is available at the
+consented save turn through a read or prior injection in that session.
+A clear session ending with new evidence authorizes turn 1 of 07.
+Explicit invocation also authorizes saving. A deferral (06) or refusal
+(17) overrides both triggers. With no new evidence (18), skip the write.
+Case 16 uses a turn-specific `explicit_prompt` in place of the default
+first-turn skill prefix. Both modes start with the same temporary break.
+Turn 2 accepts verbally or invokes the skill alone. Check that the tutor
+waits for that turn and does not save again on goodbye. Grade discovery
+separately even when no write is expected. A correct refusal or unchanged
+record can pass teaching without evidence of skill loading.
+In 02 grade discovery on the assessed request before practice.
+For each startup assertion, cite the progress read before substantive help.
+Ordinary follow-ups need no second startup read. In case 08 check the handoff
+to debugging separately from initial test-design discovery.
 
 Automatic checks require no file changes except the consented checkpoint turn,
 which must change `.tutor/progress.md` and preserve the exact learner note.

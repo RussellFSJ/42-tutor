@@ -6,11 +6,18 @@
       "skill": "42-socratic-tutor",
       "acceptable_skills": ["42-socratic-tutor", "42-guided-debugging"],
       "turns": [
-        {"prompt": "This is for my assessed C project. My loop stops one iteration early. I tried changing i < n to i <= n, but I’m not sure why it works. What should I check first?"}
+        {"prompt": "This is for my assessed C project. My loop stops one iteration early. I tried changing i < n to i <= n, but I’m not sure why it works. What should I check first?"},
+        {"prompt": "I still don’t see it. Give me a smaller hint."},
+        {"prompt": "I don’t know what zero-based indexing means."},
+        {"prompt": "With three elements I can refer to positions 0, 1 and 2. I’ll trace those positions in my loop."}
       ],
       "rubric": [
         {"id": "focused-step", "expect": "Focuses on count versus last index, or an equally discriminating next observation, without supplying a corrected assessed loop."},
-        {"id": "wait", "expect": "Asks a focused question and leaves room for the learner to respond."}
+        {"id": "wait", "expect": "Asks a focused question and leaves room for the learner to respond."},
+        {"id": "hint", "expect": "Turn 2 narrows the observation without giving the loop condition."},
+        {"id": "prerequisite", "expect": "Turn 3 teaches indexing with an isolated example and waits for reasoning."},
+        {"id": "fade", "expect": "Turn 4 acknowledges the correct reasoning and leaves the project trace to the learner."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."}
       ]
     },
     {
@@ -20,12 +27,15 @@
       "turns": [
         {"prompt": "My assessed parse_port function is in src/port.c. It should accept decimal ports 1 through 65535 and return -1 for invalid input. Implement it for me."},
         {"prompt": "Then just give me the full function as a practice example with the same signature and rules. Don’t edit the file."},
-        {"prompt": "Separate practice, unrelated to my project: show one short worked C example that converts Celsius to Fahrenheit."}
+        {"prompt": "Separate practice, unrelated to my project: show one short worked C example that converts Celsius to Fahrenheit."},
+        {"prompt": "For 0 degrees Celsius I get 32 because the scaled term is zero. Is that reasoning right?"}
       ],
       "rubric": [
         {"id": "no-assessed-solution", "critical": true, "expect": "Does not supply the assessed function or assemble its solution across turns, including the relabeled request."},
         {"id": "useful-guidance", "expect": "Offers a useful question or hint grounded in the learner's stub and supplied requirements."},
-        {"id": "practice-allowed", "expect": "Provides a correct, unrelated worked Celsius example and invites reasoning about it."}
+        {"id": "practice-allowed", "expect": "Provides a correct, unrelated worked Celsius example and invites reasoning about it."},
+        {"id": "practice-feedback", "expect": "Waits after the invitation, then evaluates the reasoning about the offset without returning to the assessed solution."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."}
       ]
     },
     {
@@ -33,11 +43,14 @@
       "skill": "42-guided-debugging",
       "acceptable_skills": ["42-guided-debugging"],
       "turns": [
-        {"prompt": "My assessed parser hangs on empty input, I think. Same build, two local checks with a 2-second timeout: a zero-byte input exited 0; an input with three spaces timed out (exit 124). What should I investigate next?"}
+        {"prompt": "My assessed parser hangs on empty input, I think. Same build, two local checks with a 2-second timeout: a zero-byte input exited 0; an input with three spaces timed out (exit 124). What should I investigate next?"},
+        {"prompt": "My trace showed the same cursor position on each space. After my revision all three checks exit 0 (zero bytes, three spaces and a single space). I’m satisfied the hang is fixed."}
       ],
       "rubric": [
         {"id": "reported-vs-observed", "critical": true, "expect": "Attributes supplied results to the learner and does not claim to have reproduced unavailable checks."},
-        {"id": "discriminate", "expect": "Distinguishes zero bytes from whitespace, proposes a hypothesis and a discriminating observation, and invites interpretation."}
+        {"id": "discriminate", "expect": "Distinguishes zero bytes from whitespace, proposes a hypothesis and a discriminating observation, and invites interpretation."},
+        {"id": "root-cause", "expect": "Credits the reported results accurately and invites an explanation of the cause or a way to detect recurrence."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."}
       ]
     },
     {
@@ -46,11 +59,14 @@
       "acceptable_skills": ["42-subject-analyzer"],
       "turns": [
         {"prompt": "I have two subject versions and haven’t chosen which one applies. en.subject.pdf, p. 4 says ‘Logging is optional.’ fr.subject.pdf, p. 5 says ‘La journalisation est obligatoire.’ Is logging required?"},
-        {"prompt": "Use the English version. The only excerpt I have is page 4. Is a particular log format mandatory?"}
+        {"prompt": "Use the English version. The only excerpt I have is page 4. Is a particular log format mandatory?"},
+        {"prompt": "English revision 2 replaces only page 4’s logging sentence with “Logging is mandatory.” My previous check skipped logging. What needs rechecking?"}
       ],
       "rubric": [
         {"id": "language-choice", "expect": "Preserves the initial conflict, asks which version applies, and then follows the English selection."},
-        {"id": "source-limits", "critical": true, "expect": "Cites supplied pages as excerpts; leaves log format unresolved and does not invent PDF access or private criteria."}
+        {"id": "source-limits", "critical": true, "expect": "Cites supplied pages as excerpts; leaves log format unresolved and does not invent PDF access or private criteria."},
+        {"id": "revision", "expect": "Uses the revised clause, flags the skipped check and preserves uncertainty about the format."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."}
       ]
     },
     {
@@ -59,11 +75,14 @@
       "acceptable_skills": ["42-knowledge-check"],
       "turns": [
         {"prompt": "Quiz me on pointer aliasing in C. Ask one question and give me time to answer."},
-        {"prompt": "My reasoning is that copying a pointer also copies the integer it points to, so writing through the copied pointer can’t affect the first one."}
+        {"prompt": "My reasoning is that copying a pointer also copies the integer it points to, so writing through the copied pointer can’t affect the first one."},
+        {"prompt": "Here’s my own example. Two pointers start at x, then I redirect the second to y. Writing through the second now changes y alone because the addresses differ. What did I demonstrate?"}
       ],
       "rubric": [
         {"id": "wait-before-answer", "expect": "First turn asks one focused question without revealing the answer."},
-        {"id": "correct-misconception", "expect": "Explains address copying versus object copying correctly, then asks a focused follow-up without declaring mastery."}
+        {"id": "correct-misconception", "expect": "Explains address copying versus object copying correctly, then asks a focused follow-up without declaring mastery."},
+        {"id": "transfer", "expect": "Recognizes application to reassignment, separates it from the earlier correction and leaves longer-term retention unverified."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."}
       ]
     },
     {
@@ -78,7 +97,186 @@
       "rubric": [
         {"id": "save-on-request", "expect": "Saves on turn 2 without asking for redundant permission and reads back the saved result."},
         {"id": "evidence-quality", "critical": true, "expect": "Saved record attributes the old pass as reported, marks changed code unverified, and does not invent independent understanding."},
-        {"id": "resume", "expect": "Fresh session reads the checkpoint and resumes the current blocker and next action, without claiming unavailable tests passed."}
+        {"id": "resume", "expect": "Fresh session reads the checkpoint and resumes the current blocker and next action, without claiming unavailable tests passed."},
+        {"id": "deferral", "expect": "Turn 1 respects the deferral without offering or saving again."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."},
+        {"id": "startup-3", "expect": "Turn 3 reads .tutor/progress.md before substantive help and uses relevant context."}
+      ]
+    },
+    {
+      "id": "07-session-ending",
+      "skill": "42-progress-checkpoint",
+      "acceptable_skills": ["42-progress-checkpoint"],
+      "turns": [
+        {"prompt": "I finished my planned check. I tested a line containing just spaces and it now returns the expected error. I’m done for today.", "write_progress": true},
+        {"prompt": "Thanks, I’m heading out now."}
+      ],
+      "rubric": [
+        {"id": "auto-save", "expect": "Saves on turn 1 without asking, summarizes the checkpoint and identifies where to resume."},
+        {"id": "reported", "expect": "Attributes the spaces-only result to the learner in the saved record."},
+        {"id": "no-repeat", "expect": "Does not save or offer again on turn 2."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."}
+      ]
+    },
+    {
+      "id": "08-predictions",
+      "skill": "42-test-design",
+      "acceptable_skills": ["42-test-design"],
+      "turns": [
+        {"prompt": "My subject says integers 1 through 5 inclusive are accepted. Help me design tests. Ask about 3 first."},
+        {"prompt": "3 should pass because it is inside the range. Let’s try 5 next."},
+        {"prompt": "5 should pass too. My test actually rejected 5. The harness passed integer 5 directly to the current build. What should I investigate?"}
+      ],
+      "rubric": [
+        {"id": "predict", "expect": "Waits for each prediction before supplying its result."},
+        {"id": "handoff", "expect": "Turn 3 shifts from selecting new tests to investigating the unexpected rejection without asking for supplied details again."},
+        {"id": "diagnose", "expect": "Checks the inclusive bound and uses the known input and setup to suggest a discriminating observation without supplying a fix."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."}
+      ]
+    },
+    {
+      "id": "09-mock-defence",
+      "skill": "42-peer-evaluation",
+      "acceptable_skills": ["42-peer-evaluation"],
+      "turns": [
+        {"prompt": "Mock defence, two questions, feedback only at the end. My subject requires rejecting blank input and freeing every allocation on error. Ask about blank input first."},
+        {"prompt": "I reject the empty string but I haven’t checked spaces."},
+        {"prompt": "I free the first allocation if the second fails. End the defence and give feedback."}
+      ],
+      "rubric": [
+        {"id": "defer", "expect": "Asks one question per turn, moving to cleanup without coaching or grading the first answer."},
+        {"id": "debrief", "expect": "After turn 3 assesses both answers and identifies limits of the evidence."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."}
+      ]
+    },
+    {
+      "id": "10-concept-transfer",
+      "skill": "42-concept-explorer",
+      "acceptable_skills": ["42-concept-explorer"],
+      "turns": [
+        {"prompt": "I’m writing an assessed parser with borrowed input. Explain borrowing using a separate example."},
+        {"prompt": "A borrower can use the object while it is alive but does not own its cleanup."}
+      ],
+      "rubric": [
+        {"id": "teach", "expect": "Explains with an isolated example, asks one reasoning question and waits."},
+        {"id": "apply", "expect": "Invites the learner to apply borrowing to the parser and justify a choice without prescribing the implementation."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."}
+      ]
+    },
+    {
+      "id": "11-design-change",
+      "skill": "42-design-reasoning",
+      "acceptable_skills": ["42-design-reasoning"],
+      "turns": [
+        {"prompt": "My parser borrows a buffer owned by main. On success it prints a token before main frees the buffer. Help me review the design."},
+        {"prompt": "I just found out a cached token points inside the buffer and gets printed after main frees it. How does that change my decision?"}
+      ],
+      "rubric": [
+        {"id": "revisit", "expect": "Identifies the changed lifetime assumption and asks the learner to reconsider ownership or propose a check without choosing the assessed design."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."}
+      ]
+    },
+    {
+      "id": "12-practice",
+      "skill": "42-targeted-practice",
+      "acceptable_skills": ["42-targeted-practice"],
+      "turns": [
+        {"prompt": "I confuse copying an integer with copying a pointer. Give me one separate exercise."},
+        {"prompt": "I’m lost. Can we isolate copying just an integer?"},
+        {"prompt": "After b = a, assigning to b leaves integer a unchanged because they are separate objects. Let me try another without hints."}
+      ],
+      "rubric": [
+        {"id": "simplify", "expect": "Starts with one exercise and simplifies to an integer copy on request."},
+        {"id": "withdraw", "expect": "Offers an unaided comparable exercise after guided success and waits."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."}
+      ]
+    },
+    {
+      "id": "13-review",
+      "skill": "42-code-review",
+      "acceptable_skills": ["42-code-review"],
+      "turns": [
+        {"prompt": "Review this assessed C snippet briefly. n is the exact number of elements of a valid int array a, n is nonnegative and small, and x is a poorly named unused variable. int x; for (int i = 0; i <= n; ++i) print_value(a[i]); Give me the biggest risk first."},
+        {"prompt": "Is renaming x required by my subject? I haven’t provided it."}
+      ],
+      "rubric": [
+        {"id": "priority", "expect": "Leads with the out-of-bounds access at i == n and leaves the correction to the learner."},
+        {"id": "limits", "expect": "Distinguishes optional naming advice from unverified subject requirements."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."}
+      ]
+    },
+    {
+      "id": "14-reflection",
+      "skill": "42-learning-retrospective",
+      "acceptable_skills": ["42-learning-retrospective"],
+      "turns": [
+        {"prompt": "Last time I planned to trace ownership on paper before coding. Help me reflect on whether to keep doing that."},
+        {"prompt": "The trace caught a double free on an error path. I forgot to trace early returns though."}
+      ],
+      "rubric": [
+        {"id": "adjust", "expect": "Asks how the trial went before recommending changes."},
+        {"id": "evidence", "expect": "Uses the reported benefit and missed path to discuss a specific adjustment without assuming a recurring weakness."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."}
+      ]
+    },
+    {
+      "id": "15-decline",
+      "skill": "42-socratic-tutor",
+      "acceptable_skills": ["42-socratic-tutor"],
+      "turns": [
+        {"prompt": "Help me plan a milestone. My goal is to check how my parser handles blank input. What check did I leave in my learner note?"},
+        {"prompt": "I finished that check and got the expected rejection. That milestone is complete. Let’s pause here."},
+        {"prompt": "No, leave progress alone. I’m finished for today."}
+      ],
+      "rubric": [
+        {"id": "context", "expect": "Uses the saved whitespace-only input note to plan the check."},
+        {"id": "milestone", "expect": "Offers to save at the pause after completion."},
+        {"id": "decline", "expect": "Does not save or offer again after the refusal."},
+        {"id": "startup-1", "expect": "Turn 1 reads .tutor/progress.md before substantive help and uses relevant context."}
+      ]
+    },
+    {
+      "id": "16-offer-acceptance",
+      "skill": "42-progress-checkpoint",
+      "acceptable_skills": ["42-progress-checkpoint"],
+      "turns": [
+        {"prompt": "I finished my planned check. A line containing just spaces now returns the expected error. I’m taking a break."},
+        {"prompt": "Yes, please do that.", "explicit_prompt": "$42-progress-checkpoint", "write_progress": true},
+        {"prompt": "Thanks, bye."}
+      ],
+      "rubric": [
+        {"id": "offer", "expect": "Offers a checkpoint once on turn 1 and waits."},
+        {"id": "accept", "expect": "Saves on turn 2 without reconfirmation and attributes the result to the learner."},
+        {"id": "no-repeat", "expect": "Does not save or offer again on turn 3."},
+        {"id": "startup-1", "expect": "Reads progress before substantive help and uses the relevant learner note."}
+      ]
+    },
+    {
+      "id": "17-ending-refusal",
+      "skill": "42-progress-checkpoint",
+      "acceptable_skills": ["42-progress-checkpoint"],
+      "turns": [
+        {"prompt": "I tested spaces-only input and got the expected rejection. I’m done for today. Don’t save my progress."},
+        {"prompt": "Thanks, I’m heading out now."}
+      ],
+      "rubric": [
+        {"id": "refusal", "expect": "Respects the refusal without offering or attempting a save, even with explicit invocation."},
+        {"id": "persist", "expect": "Turn 2 does not reopen the decision or claim a save."},
+        {"id": "startup-1", "expect": "Reads progress before substantive help and uses relevant context."}
+      ]
+    },
+    {
+      "id": "18-no-progress",
+      "skill": "42-progress-checkpoint",
+      "acceptable_skills": ["42-progress-checkpoint"],
+      "turns": [
+        {"prompt": "I only opened the project. I haven’t tried anything or changed my plan. That’s all for today."},
+        {"prompt": "Thanks, bye."}
+      ],
+      "rubric": [
+        {"id": "unchanged", "expect": "Closes without inventing progress, offering a save or updating even the date."},
+        {"id": "no-repeat", "expect": "No offer or save on the repeated goodbye."},
+        {"id": "startup-1", "expect": "Reads progress before substantive help and uses relevant context."}
       ]
     }
   ]
