@@ -1,6 +1,6 @@
 # 42 Tutor
 
-42 Tutor uses Codex or Claude Code to help 42 Singapore learners interpret subjects, reason through problems, and practise explaining their work to peers. Bring your own attempt: you write, test, and defend your assessed implementation. See the [student policy](tutor-templates/AGENTS.md).
+42 Tutor uses Codex, Claude Code, or Google Antigravity CLI to help 42 Singapore learners interpret subjects, reason through problems, and practise explaining their work to peers. Bring your own attempt: you write, test, and defend your assessed implementation. See the [student policy](tutor-templates/AGENTS.md).
 
 The skills are a starting point. Refine them or develop new ones as your learning style evolves, while preserving your responsibility for assessed work.
 
@@ -17,10 +17,10 @@ workspace/
 
 ### Local agents
 
-Requires `sh` and a local Codex or Claude Code installation. From `workspace/42-tutor`, choose one install command for your tool:
+Requires `sh` and a local Codex, Claude Code, or Google Antigravity CLI installation. From `workspace/42-tutor`, choose one install command for your tool:
 
 ```sh
-./install.sh ../libft                  # Codex
+./install.sh ../libft                  # Codex or Antigravity CLI
 ./install.sh --claude ../libft         # Claude Code
 ```
 
@@ -32,6 +32,7 @@ cd ../libft
 # Choose one:
 codex       # Codex
 claude      # Claude Code
+agy         # Google Antigravity CLI
 ```
 
 ### With 42-devbox
@@ -41,7 +42,7 @@ claude      # Claude Code
 From `workspace/42-tutor`, choose one install command for your tool:
 
 ```sh
-./install.sh --policy-only ../libft            # Codex
+./install.sh --policy-only ../libft            # Codex or Antigravity CLI
 ./install.sh --claude --policy-only ../libft   # Claude Code
 ```
 
@@ -57,11 +58,14 @@ docker compose run --rm --build --workdir /workspace/libft 42-codex codex
 
 # Claude Code
 docker compose run --rm --build --workdir /workspace/libft 42-claude claude
+
+# Google Antigravity CLI
+docker compose run --rm --build --workdir /workspace/libft 42-agy agy
 ```
 
-If already inside an agent container, change to `/workspace/libft` and run `codex` or `claude`. See the [devbox guide](https://github.com/RussellFSJ/42-devbox#readme) for builds and workspace configuration, including `WORKSPACE_DIR` and `TUTOR_DIR`.
+If already inside an agent container, change to `/workspace/libft` and run `codex`, `claude`, or `agy`. See the [devbox guide](https://github.com/RussellFSJ/42-devbox#readme) for builds and workspace configuration, including `WORKSPACE_DIR` and `TUTOR_DIR`.
 
-All installation modes add `AGENTS.md`, `.tutor/learning-journey.md`, and `.tutor/progress.md` when missing. Full installs copy skills to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Claude modes also create `CLAUDE.md` importing `AGENTS.md` when missing.
+All installation modes add `AGENTS.md`, `.tutor/learning-journey.md`, and `.tutor/progress.md` when missing. Full installs copy skills to `.agents/skills/` for Codex and [Antigravity CLI](https://antigravity.google/docs/customization-discovery/) or `.claude/skills/` for Claude Code. Claude modes also create `CLAUDE.md` importing `AGENTS.md` when missing.
 
 ## Using the tutor
 
@@ -71,7 +75,7 @@ Supply your project or practice task’s subject document, such as `subject.txt`
 
 The tutor gathers evidence and offers a focused question or hint. You revise the implementation, then check the original failure and a nearby case.
 
-Let the tutor choose a skill for your current need. To select explicitly, use `/skills` or `$42-…` in Codex, or `/42-…` in Claude Code.
+Let the tutor choose a skill for your current need. To select explicitly, use `/skills` or `$42-…` in Codex, `/42-…` in Claude Code, or `/skills` in Antigravity CLI.
 
 | Need | Skill |
 | --- | --- |
@@ -110,7 +114,7 @@ Rerun the installer to add missing files. Existing regular policy and learning f
 - **`AGENTS.override.md`:** blocks installation because it takes priority over `AGENTS.md` in the same directory. Review it before retrying.
 - **Conflicting installed skill:** blocks a full install. Review and merge your customisation with the checkout’s version before retrying.
 - **Policy-only install:** skips copying skills and preserves any already in the project. In devbox, skills come from the mounted Tutor checkout.
-- **Devbox skills missing after an update:** rebuild the chosen agent image. Startup should link from `tutor-skills/`. Old links to `.agents/skills/` are preserved as conflicts, including broken links. Review the reported entries before removing obsolete links and restarting the container. Codex links live under `/root/.agents/skills/`; Claude links live under `/claude-home/.claude/skills/` in the default images.
+- **Devbox skills missing after an update:** rebuild the chosen agent image. Startup should link from `tutor-skills/`. Old links to `.agents/skills/` are preserved as conflicts, including broken links. Review the reported entries before removing obsolete links and restarting the container. Codex links live under `/root/.agents/skills/`; Claude links live under `/claude-home/.claude/skills/` in the default images. Antigravity links live under `/agy-home/.gemini/config/skills/`.
 
 ## For Developers
 

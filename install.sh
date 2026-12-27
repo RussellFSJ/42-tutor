@@ -1,13 +1,15 @@
 #!/bin/sh
 set -eu
 
-runtime=codex
+runtime='Codex / Google Antigravity CLI'
 install_skills=true
 project_arg=
 
 usage() {
     cat <<EOF
 Usage: $0 [OPTIONS] PROJECT_DIRECTORY
+
+The default layout supports Codex and Google Antigravity CLI.
 
 Options:
   --claude       Install for Claude Code

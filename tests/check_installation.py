@@ -95,6 +95,17 @@ class Installation(unittest.TestCase):
                     self.install(claude, policy=True)
                     self.assertEqual(before, snapshot(self.project))
 
+    def test_shared_layout_for_antigravity(self):
+        gemini = self.project / "GEMINI.md"
+        gemini.write_text("Custom instructions\n")
+        for policy in (True, False):
+            output = self.install(policy=policy)
+            self.assertIn("Antigravity", output)
+            self.assertTrue((self.project / "AGENTS.md").is_file())
+            self.assertEqual(gemini.read_text(), "Custom instructions\n")
+            self.assertFalse((self.project / "CLAUDE.md").exists())
+            self.assertEqual((self.project / ".agents/skills").is_dir(), not policy)
+
     def test_conflicts_do_not_partially_install(self):
         for claude in (False, True):
             parent = ".claude" if claude else ".agents"
@@ -155,10 +166,11 @@ class Installation(unittest.TestCase):
     def test_devbox_links_and_preserves_conflicts(self):
         if not ENTRYPOINT:
             self.skipTest("pass --devbox-entrypoint to check devbox startup")
-        for agent in ("codex", "claude"):
+        for agent, parent in (("codex", ".agents"), ("claude", ".claude"),
+                              ("agy", ".gemini/config")):
             with self.subTest(agent=agent):
                 home = self.base / (agent + " home")
-                skills = home / (".agents" if agent == "codex" else ".claude") / "skills"
+                skills = home / parent / "skills"
                 skills.mkdir(parents=True)
                 env = dict(os.environ, HOME=str(home), CLAUDE_CONFIG_DIR=str(home / ".claude"),
                            TUTOR_DIR=os.path.relpath(self.source, "/workspace"))
