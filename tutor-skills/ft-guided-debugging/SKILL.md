@@ -1,5 +1,5 @@
 ---
-name: 42-guided-debugging
+name: ft-guided-debugging
 description: Guide diagnosis of a compiler error, crash, leak, hang, or unexpected output.
 ---
 

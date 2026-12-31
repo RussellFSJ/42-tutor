@@ -1,5 +1,5 @@
 ---
-name: 42-learning-retrospective
+name: ft-learning-retrospective
 description: Reflect on a completed 42 milestone or peer evaluation and identify lessons to apply in future work.
 ---
 

@@ -75,28 +75,28 @@ Supply your project or practice task’s subject document, such as `subject.txt`
 
 The tutor gathers evidence and offers a focused question or hint. You revise the implementation, then check the original failure and a nearby case.
 
-Let the tutor choose a skill for your current need. To select explicitly, use `/skills` or `$42-…` in Codex, `/42-…` in Claude Code, or `/skills` in Antigravity CLI.
+Let the tutor choose a skill for your current need. To select explicitly, use `/skills` or `$ft-…` in Codex, `/ft-…` in Claude Code, or `/skills` in Antigravity CLI.
 
 | Need | Skill |
 | --- | --- |
-| Interpret a subject document or check subject compliance | `42-subject-analyzer` |
-| Get unstuck or plan a checkable milestone | `42-socratic-tutor` |
-| Explore a concept through a small example | `42-concept-explorer` |
-| Compare your proposed designs and trade-offs | `42-design-reasoning` |
-| Practise something you find difficult | `42-targeted-practice` |
-| Diagnose a crash, leak, hang, or unexpected result | `42-guided-debugging` |
-| Choose tests and expected results | `42-test-design` |
-| Review strengths, improvements, and industry practices within subject and Norminette constraints | `42-code-review` |
-| Check understanding through questions or tracing | `42-knowledge-check` |
-| Rehearse with a peer or request a mock defence with feedback at the end | `42-peer-evaluation` |
-| Reflect on a milestone and apply a lesson elsewhere | `42-learning-retrospective` |
-| Save a learning checkpoint | `42-progress-checkpoint` |
+| Interpret a subject document or check subject compliance | `ft-subject-analyzer` |
+| Get unstuck or plan a checkable milestone | `ft-socratic-tutor` |
+| Explore a concept through a small example | `ft-concept-explorer` |
+| Compare your proposed designs and trade-offs | `ft-design-reasoning` |
+| Practise something you find difficult | `ft-targeted-practice` |
+| Diagnose a crash, leak, hang, or unexpected result | `ft-guided-debugging` |
+| Choose tests and expected results | `ft-test-design` |
+| Review strengths, improvements, and industry practices within subject and Norminette constraints | `ft-code-review` |
+| Check understanding through questions or tracing | `ft-knowledge-check` |
+| Rehearse with a peer or request a mock defence with feedback at the end | `ft-peer-evaluation` |
+| Reflect on a milestone and apply a lesson elsewhere | `ft-learning-retrospective` |
+| Save a learning checkpoint | `ft-progress-checkpoint` |
 
 You can enter at any point. The installed `.tutor/learning-journey.md` maps activities to skills; see the [journey template](tutor-templates/learning-journey.md). You can also express preferences, such as “Give me smaller hints and time to predict before explaining.”
 
 ## Save and resume
 
-- **Request a save:** say “Save my progress” or invoke `42-progress-checkpoint`. This authorises an update to the current project’s `.tutor/progress.md`, preserving your notes and recording evidence, remaining gaps, and a next action.
+- **Request a save:** say “Save my progress” or invoke `ft-progress-checkpoint`. This authorises an update to the current project’s `.tutor/progress.md`, preserving your notes and recording evidence, remaining gaps, and a next action.
 - **End a session.** Saying “I’m done for today” or “I’m heading out now” saves meaningful new progress automatically. The tutor summarizes the checkpoint and where to resume. A second goodbye without new progress won’t trigger another save.
 - **Take a break.** At a pause after a milestone, the tutor offers to save and waits for agreement.
 - **Skip saving.** Say “Don’t save” or “Not yet” to override automatic saving, even at sign-off. You can request a save later.

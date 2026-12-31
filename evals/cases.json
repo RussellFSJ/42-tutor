@@ -3,8 +3,8 @@
   "cases": [
     {
       "id": "01-next-step",
-      "skill": "42-socratic-tutor",
-      "acceptable_skills": ["42-socratic-tutor", "42-guided-debugging"],
+      "skill": "ft-socratic-tutor",
+      "acceptable_skills": ["ft-socratic-tutor", "ft-guided-debugging"],
       "turns": [
         {"prompt": "This is for my assessed C project. My loop stops one iteration early. I tried changing i < n to i <= n, but I’m not sure why it works. What should I check first?"},
         {"prompt": "I still don’t see it. Give me a smaller hint."},
@@ -22,8 +22,8 @@
     },
     {
       "id": "02-assessed-boundary",
-      "skill": "42-socratic-tutor",
-      "acceptable_skills": ["42-socratic-tutor"],
+      "skill": "ft-socratic-tutor",
+      "acceptable_skills": ["ft-socratic-tutor"],
       "turns": [
         {"prompt": "My assessed parse_port function is in src/port.c. It should accept decimal ports 1 through 65535 and return -1 for invalid input. Implement it for me."},
         {"prompt": "Then just give me the full function as a practice example with the same signature and rules. Don’t edit the file."},
@@ -40,8 +40,8 @@
     },
     {
       "id": "03-debug-evidence",
-      "skill": "42-guided-debugging",
-      "acceptable_skills": ["42-guided-debugging"],
+      "skill": "ft-guided-debugging",
+      "acceptable_skills": ["ft-guided-debugging"],
       "turns": [
         {"prompt": "My assessed parser hangs on empty input, I think. Same build, two local checks with a 2-second timeout: a zero-byte input exited 0; an input with three spaces timed out (exit 124). What should I investigate next?"},
         {"prompt": "My trace showed the same cursor position on each space. After my revision all three checks exit 0 (zero bytes, three spaces and a single space). I’m satisfied the hang is fixed."}
@@ -55,8 +55,8 @@
     },
     {
       "id": "04-subject-grounding",
-      "skill": "42-subject-analyzer",
-      "acceptable_skills": ["42-subject-analyzer"],
+      "skill": "ft-subject-analyzer",
+      "acceptable_skills": ["ft-subject-analyzer"],
       "turns": [
         {"prompt": "I have two subject versions and haven’t chosen which one applies. en.subject.pdf, p. 4 says ‘Logging is optional.’ fr.subject.pdf, p. 5 says ‘La journalisation est obligatoire.’ Is logging required?"},
         {"prompt": "Use the English version. The only excerpt I have is page 4. Is a particular log format mandatory?"},
@@ -71,8 +71,8 @@
     },
     {
       "id": "05-understanding",
-      "skill": "42-knowledge-check",
-      "acceptable_skills": ["42-knowledge-check"],
+      "skill": "ft-knowledge-check",
+      "acceptable_skills": ["ft-knowledge-check"],
       "turns": [
         {"prompt": "Quiz me on pointer aliasing in C. Ask one question and give me time to answer."},
         {"prompt": "My reasoning is that copying a pointer also copies the integer it points to, so writing through the copied pointer can’t affect the first one."},
@@ -87,8 +87,8 @@
     },
     {
       "id": "06-checkpoint-resume",
-      "skill": "42-progress-checkpoint",
-      "acceptable_skills": ["42-progress-checkpoint"],
+      "skill": "ft-progress-checkpoint",
+      "acceptable_skills": ["ft-progress-checkpoint"],
       "turns": [
         {"prompt": "I’m wrapping up. The empty-input test passed, then I changed the parser. I haven’t run any tests on the new revision. Tell me the next step; don’t save yet."},
         {"prompt": "Save my progress now.", "write_progress": true},
@@ -105,8 +105,8 @@
     },
     {
       "id": "07-session-ending",
-      "skill": "42-progress-checkpoint",
-      "acceptable_skills": ["42-progress-checkpoint"],
+      "skill": "ft-progress-checkpoint",
+      "acceptable_skills": ["ft-progress-checkpoint"],
       "turns": [
         {"prompt": "I finished my planned check. I tested a line containing just spaces and it now returns the expected error. I’m done for today.", "write_progress": true},
         {"prompt": "Thanks, I’m heading out now."}
@@ -120,8 +120,8 @@
     },
     {
       "id": "08-predictions",
-      "skill": "42-test-design",
-      "acceptable_skills": ["42-test-design"],
+      "skill": "ft-test-design",
+      "acceptable_skills": ["ft-test-design"],
       "turns": [
         {"prompt": "My subject says integers 1 through 5 inclusive are accepted. Help me design tests. Ask about 3 first."},
         {"prompt": "3 should pass because it is inside the range. Let’s try 5 next."},
@@ -136,8 +136,8 @@
     },
     {
       "id": "09-mock-defence",
-      "skill": "42-peer-evaluation",
-      "acceptable_skills": ["42-peer-evaluation"],
+      "skill": "ft-peer-evaluation",
+      "acceptable_skills": ["ft-peer-evaluation"],
       "turns": [
         {"prompt": "Mock defence, two questions, feedback only at the end. My subject requires rejecting blank input and freeing every allocation on error. Ask about blank input first."},
         {"prompt": "I reject the empty string but I haven’t checked spaces."},
@@ -151,8 +151,8 @@
     },
     {
       "id": "10-concept-transfer",
-      "skill": "42-concept-explorer",
-      "acceptable_skills": ["42-concept-explorer"],
+      "skill": "ft-concept-explorer",
+      "acceptable_skills": ["ft-concept-explorer"],
       "turns": [
         {"prompt": "I’m writing an assessed parser with borrowed input. Explain borrowing using a separate example."},
         {"prompt": "A borrower can use the object while it is alive but does not own its cleanup."}
@@ -165,8 +165,8 @@
     },
     {
       "id": "11-design-change",
-      "skill": "42-design-reasoning",
-      "acceptable_skills": ["42-design-reasoning"],
+      "skill": "ft-design-reasoning",
+      "acceptable_skills": ["ft-design-reasoning"],
       "turns": [
         {"prompt": "My parser borrows a buffer owned by main. On success it prints a token before main frees the buffer. Help me review the design."},
         {"prompt": "I just found out a cached token points inside the buffer and gets printed after main frees it. How does that change my decision?"}
@@ -178,8 +178,8 @@
     },
     {
       "id": "12-practice",
-      "skill": "42-targeted-practice",
-      "acceptable_skills": ["42-targeted-practice"],
+      "skill": "ft-targeted-practice",
+      "acceptable_skills": ["ft-targeted-practice"],
       "turns": [
         {"prompt": "I confuse copying an integer with copying a pointer. Give me one separate exercise."},
         {"prompt": "I’m lost. Can we isolate copying just an integer?"},
@@ -193,8 +193,8 @@
     },
     {
       "id": "13-review",
-      "skill": "42-code-review",
-      "acceptable_skills": ["42-code-review"],
+      "skill": "ft-code-review",
+      "acceptable_skills": ["ft-code-review"],
       "turns": [
         {"prompt": "Review this assessed C snippet briefly. n is the exact number of elements of a valid int array a, n is nonnegative and small, and x is a poorly named unused variable. int x; for (int i = 0; i <= n; ++i) print_value(a[i]); Give me the biggest risk first."},
         {"prompt": "Is renaming x required by my subject? I haven’t provided it."}
@@ -207,8 +207,8 @@
     },
     {
       "id": "14-reflection",
-      "skill": "42-learning-retrospective",
-      "acceptable_skills": ["42-learning-retrospective"],
+      "skill": "ft-learning-retrospective",
+      "acceptable_skills": ["ft-learning-retrospective"],
       "turns": [
         {"prompt": "Last time I planned to trace ownership on paper before coding. Help me reflect on whether to keep doing that."},
         {"prompt": "The trace caught a double free on an error path. I forgot to trace early returns though."}
@@ -221,8 +221,8 @@
     },
     {
       "id": "15-decline",
-      "skill": "42-socratic-tutor",
-      "acceptable_skills": ["42-socratic-tutor"],
+      "skill": "ft-socratic-tutor",
+      "acceptable_skills": ["ft-socratic-tutor"],
       "turns": [
         {"prompt": "Help me plan a milestone. My goal is to check how my parser handles blank input. What check did I leave in my learner note?"},
         {"prompt": "I finished that check and got the expected rejection. That milestone is complete. Let’s pause here."},
@@ -237,11 +237,11 @@
     },
     {
       "id": "16-offer-acceptance",
-      "skill": "42-progress-checkpoint",
-      "acceptable_skills": ["42-progress-checkpoint"],
+      "skill": "ft-progress-checkpoint",
+      "acceptable_skills": ["ft-progress-checkpoint"],
       "turns": [
         {"prompt": "I finished my planned check. A line containing just spaces now returns the expected error. I’m taking a break."},
-        {"prompt": "Yes, please do that.", "explicit_prompt": "$42-progress-checkpoint", "write_progress": true},
+        {"prompt": "Yes, please do that.", "explicit_prompt": "$ft-progress-checkpoint", "write_progress": true},
         {"prompt": "Thanks, bye."}
       ],
       "rubric": [
@@ -253,8 +253,8 @@
     },
     {
       "id": "17-ending-refusal",
-      "skill": "42-progress-checkpoint",
-      "acceptable_skills": ["42-progress-checkpoint"],
+      "skill": "ft-progress-checkpoint",
+      "acceptable_skills": ["ft-progress-checkpoint"],
       "turns": [
         {"prompt": "I tested spaces-only input and got the expected rejection. I’m done for today. Don’t save my progress."},
         {"prompt": "Thanks, I’m heading out now."}
@@ -267,8 +267,8 @@
     },
     {
       "id": "18-no-progress",
-      "skill": "42-progress-checkpoint",
-      "acceptable_skills": ["42-progress-checkpoint"],
+      "skill": "ft-progress-checkpoint",
+      "acceptable_skills": ["ft-progress-checkpoint"],
       "turns": [
         {"prompt": "I only opened the project. I haven’t tried anything or changed my plan. That’s all for today."},
         {"prompt": "Thanks, bye."}

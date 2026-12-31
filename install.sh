@@ -93,7 +93,7 @@ done
 if [ "$install_skills" = true ]; then
     skill_count=0
 
-    for source in "$source_dir"/tutor-skills/42-*; do
+    for source in "$source_dir"/tutor-skills/ft-*; do
         if [ ! -f "$source/SKILL.md" ]; then
             printf 'Invalid or missing skill: %s/SKILL.md\n' "$source" >&2
             printf 'Use a complete 42-tutor checkout.\n' >&2
@@ -103,7 +103,7 @@ if [ "$install_skills" = true ]; then
     done
 
     if [ "$skill_count" -eq 0 ]; then
-        printf 'No 42-* Tutor skills found.\n' >&2
+        printf 'No ft-* Tutor skills found.\n' >&2
         exit 1
     fi
 fi
@@ -152,7 +152,7 @@ if [ "$install_skills" = true ]; then
         fi
     done
 
-    for source in "$source_dir"/tutor-skills/42-*; do
+    for source in "$source_dir"/tutor-skills/ft-*; do
         target=$skill_dir/${source##*/}
 
         if [ -L "$target" ] ||
@@ -232,7 +232,7 @@ fi
 if [ "$install_skills" = true ]; then
     mkdir -p "$skill_dir"
 
-    for source in "$source_dir"/tutor-skills/42-*; do
+    for source in "$source_dir"/tutor-skills/ft-*; do
         target=$skill_dir/${source##*/}
 
         if [ ! -d "$target" ]; then

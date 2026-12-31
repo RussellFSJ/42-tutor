@@ -40,10 +40,10 @@ class Installation(unittest.TestCase):
         shutil.copy2(ROOT / "install.sh", self.source)
         for name in ("tutor-skills", "tutor-templates"):
             shutil.copytree(ROOT / name, self.source / name)
-        maintainer = self.source / ".agents/skills/42-maintainer-only"
+        maintainer = self.source / ".agents/skills/ft-maintainer-only"
         maintainer.mkdir(parents=True)
         (maintainer / "SKILL.md").write_text("Maintainer only\n")
-        self.names = sorted(p.name for p in (self.source / "tutor-skills").glob("42-*"))
+        self.names = sorted(p.name for p in (self.source / "tutor-skills").glob("ft-*"))
         self.project = self.base / "learner project"
         self.project.mkdir()
 

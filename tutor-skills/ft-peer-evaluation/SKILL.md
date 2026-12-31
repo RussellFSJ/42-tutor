@@ -1,5 +1,5 @@
 ---
-name: 42-peer-evaluation
+name: ft-peer-evaluation
 description: Rehearse a 42 peer evaluation or defense, including a mock defense with deferred feedback, using the selected subject document and any supplied evaluation criteria.
 ---
 

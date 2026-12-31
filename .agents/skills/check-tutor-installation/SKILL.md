@@ -10,7 +10,7 @@ Review `tests/check_installation.py` against the current installer, documented b
 ```sh
 docker compose -f ../42-devbox/docker-compose.yml run --rm -T \
   --workdir /workspace/42-tutor 42-dev python3 tests/check_installation.py \
-  --devbox-entrypoint /workspace/42-devbox/agent-entrypoint.sh -v
+  --devbox-entrypoint /workspace/42-devbox/scripts/agent-entrypoint.sh -v
 ```
 
 Adjust paths for the inspected workspace configuration. The entrypoint option checks the selected startup script; omit it only when devbox startup is outside scope, and report that check as skipped. When checking a built agent image, use its installed entrypoint and rebuild after entrypoint changes. If tests are incorrect or coverage is missing, fix or extend the reusable runner and rerun it; do not weaken assertions merely to obtain a pass. Report any unresolved test expectation separately from an installer defect.

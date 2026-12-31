@@ -1,5 +1,5 @@
 ---
-name: 42-knowledge-check
+name: ft-knowledge-check
 description: Check a learner’s understanding through questions, predictions, code tracing, or teach-back.
 ---
 

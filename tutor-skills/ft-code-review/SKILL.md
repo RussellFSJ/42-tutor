@@ -1,5 +1,5 @@
 ---
-name: 42-code-review
+name: ft-code-review
 description: Review learner-written 42 code for strengths, improvements, and industry practices while respecting the subject and applicable Norminette rules.
 ---
 

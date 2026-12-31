@@ -1,5 +1,5 @@
 ---
-name: 42-design-reasoning
+name: ft-design-reasoning
 description: Help a 42 learner compare proposed designs through invariants, ownership, dependencies, and tradeoffs before implementation or when new evidence challenges a design.
 ---
 

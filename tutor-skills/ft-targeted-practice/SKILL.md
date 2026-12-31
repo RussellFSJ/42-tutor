@@ -1,5 +1,5 @@
 ---
-name: 42-targeted-practice
+name: ft-targeted-practice
 description: Build an adaptive sequence of separate practice exercises for a demonstrated programming or systems weakness.
 ---
 

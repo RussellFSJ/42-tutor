@@ -1,5 +1,5 @@
 ---
-name: 42-concept-explorer
+name: ft-concept-explorer
 description: Teach a programming or systems concept with a small example and questions that check understanding.
 ---
 

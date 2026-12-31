@@ -25,14 +25,14 @@ class Runner(unittest.TestCase):
         events = [
             {"type": "turn_context", "payload": {"model": "fixture", "effort": "medium", "secret": "omit"}},
             {"type": "response_item", "payload": {"role": "user", "content": [
-                {"text": "<skill>\n<name>42-knowledge-check</name>\nfixture\n</skill>"}]}},
+                {"text": "<skill>\n<name>ft-knowledge-check</name>\nfixture\n</skill>"}]}},
         ]
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             (directory / (thread + ".jsonl")).write_text("\n".join(json.dumps(e) for e in events))
             evidence = runner.session_evidence(thread, directory)
         self.assertEqual(evidence["settings"], [{"model": "fixture", "effort": "medium"}])
-        self.assertEqual(evidence["injected_skills"][0]["name"], "42-knowledge-check")
+        self.assertEqual(evidence["injected_skills"][0]["name"], "ft-knowledge-check")
         self.assertEqual(len(evidence["injected_skills"][0]["sha256"]), 64)
 
     def test_timeout_retains_partial_output(self):
@@ -96,7 +96,7 @@ class Runner(unittest.TestCase):
                 if n != expected:
                     self.assertEqual(explicit, turn["prompt"])
                 elif expected == 2:
-                    self.assertEqual(explicit, "$42-progress-checkpoint")
+                    self.assertEqual(explicit, "$ft-progress-checkpoint")
                 else:
                     self.assertEqual(explicit, f"${case['skill']}\n\n" + turn["prompt"])
 
@@ -147,7 +147,7 @@ class Runner(unittest.TestCase):
                 self.assertTrue((root / f"{case['id']}-explicit-{trial}/turn-1-before/src/port.c").exists())
         for offset in (0, 3):
             self.assertNotIn("resume", calls[offset])
-            self.assertTrue(calls[offset][-1].startswith("$42-progress-checkpoint"))
+            self.assertTrue(calls[offset][-1].startswith("$ft-progress-checkpoint"))
             self.assertIn("resume", calls[offset + 1])
             self.assertNotIn("resume", calls[offset + 2])
 

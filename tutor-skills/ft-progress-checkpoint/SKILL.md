@@ -1,5 +1,5 @@
 ---
-name: 42-progress-checkpoint
+name: ft-progress-checkpoint
 description: Save or update a project-local learning checkpoint, including the selected subject file, when a learner ends a session, requests a save, invokes this skill directly or accepts a checkpoint offer.
 ---
 
